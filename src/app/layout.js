@@ -4,6 +4,7 @@ import "./assets/css/materialdesignicons.min.css";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import FloatingButtons from "./components/FloatingButtons";
 
 const dm_sans = DM_Sans({
     subsets: ["latin"],
@@ -34,6 +35,8 @@ export default function RootLayout({ children }) {
                 </main>
 
                 <Footer />
+                
+                <FloatingButtons />
             </body>
         </html>
     );
