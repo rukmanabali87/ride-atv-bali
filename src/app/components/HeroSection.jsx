@@ -29,7 +29,7 @@ export default function HeroSection() {
                         </div>
 
                         {/* HEADLINE */}
-                        <h1 className="text-left text-[#201f19] text-[46px] sm:text-[58px] lg:text-[64px] xl:text-[72px] font-extrabold leading-none tracking-[-2.5px] mb-7">
+                        <h1 className="text-left text-[#201f19] text-[40px] sm:text-[58px] lg:text-[64px] xl:text-[72px] font-extrabold leading-none tracking-[-2.5px] mb-7">
 
                             Explore Bali's
 
@@ -37,7 +37,7 @@ export default function HeroSection() {
                                 Wild Side.
                             </span>
 
-                            <span className="block -mt-3 whitespace-nowrap">
+                            <span className="block -mt-2 whitespace-normal sm:whitespace-nowrap text-[0.78em] sm:text-[0.82em] lg:text-[0.78em] xl:text-[0.78em] leading-tight">
                                 One Ride at a Time.
                             </span>
 
