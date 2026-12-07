@@ -40,12 +40,12 @@ export default function WhyChooseUs() {
     return (
         <section
             id="why-choose-us"
-            className="bg-[#fbf9f6] px-5 py-20 sm:py-24 lg:py-28"
+            className="bg-[#fbf9f6] px-5 py-16 sm:py-20 lg:py-20"
         >
             <div className="mx-auto max-w-7xl">
 
                 {/* SECTION HEADER */}
-                <div className="mb-12 grid items-end gap-6 lg:grid-cols-2 lg:gap-12">
+                <div className="mb-10 grid items-end gap-6 lg:grid-cols-2 lg:gap-12">
 
                     <div>
                         <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#34734c]/20 bg-[#34734c]/5 px-4 py-2">

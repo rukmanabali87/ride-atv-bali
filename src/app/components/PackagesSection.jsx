@@ -24,7 +24,7 @@ export default function PackagesSection() {
     return (
         <section
             id="packages"
-            className="w-full bg-[#fbf9f6] py-20 lg:py-24"
+            className="w-full bg-[#fbf9f6] py-14 lg:py-16"
         >
             <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
 

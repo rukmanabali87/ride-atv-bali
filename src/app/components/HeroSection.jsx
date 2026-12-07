@@ -8,7 +8,7 @@ export default function HeroSection() {
     return (
         <section
             id="home"
-            className="relative w-full bg-[#fbf9f6] overflow-hidden pt-[120px] pb-20 lg:pt-[140px] lg:pb-28"
+            className="relative w-full bg-[#fbf9f6] overflow-hidden pt-[120px] pb-12 lg:pt-[140px] lg:pb-16"
         >
             <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
 
