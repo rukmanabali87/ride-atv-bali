@@ -1,4 +1,6 @@
 import ATVGallery from "./components/ATVGallery";
+import CustomerReviews from "./components/CustomerReviews";
+import FAQ from "./components/FAQ";
 import HeroSection from "./components/HeroSection";
 import HowItWorks from "./components/HowItWorks";
 import PackagesSection from "./components/PackagesSection";
@@ -12,6 +14,8 @@ export default function Home() {
             <WhyChooseUs />
             <ATVGallery/>
             <HowItWorks/>
+            <CustomerReviews/>
+            <FAQ/>
         </>
     );
 }

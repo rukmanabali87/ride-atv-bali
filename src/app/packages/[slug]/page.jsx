@@ -44,7 +44,7 @@ export default async function PackageDetailPage({ params }) {
     }
 
     return (
-        <main className="min-h-screen bg-[#fbf9f6] pt-[100px] pb-16">
+        <main className="min-h-screen bg-[#fbf9f6] pt-[120px] pb-16 lg:pt-[140px] lg:pb-16">
             <div className="max-w-[1150px] mx-auto px-6 lg:px-10">
 
                 {/* Breadcrumb */}
