@@ -53,7 +53,7 @@ export default async function PackageDetailPage({ params }) {
                         Home
                     </Link>
                     {" / "}
-                    <Link href="/#packages" className="hover:text-[#34734c]">
+                    <Link href="/packages" className="hover:text-[#34734c]">
                         Packages
                     </Link>
                     {" / "}

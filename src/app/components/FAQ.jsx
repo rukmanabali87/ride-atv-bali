@@ -93,28 +93,6 @@ export default function FAQ() {
                 );
             })}
             </div>
-
-            {/* Bottom Contact CTA */}
-            <div className="mt-12 text-center">
-            <h3 className="text-lg font-bold text-[#201f19] sm:text-xl">
-                Still Have Questions?
-            </h3>
-
-            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#514940]">
-                Our team is happy to help you plan your ATV adventure in Bali.
-            </p>
-
-            <a
-                href="https://wa.me/6282233083081"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#34734c] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#285c3c]"
-            >
-                <FaWhatsapp size={17} />
-                Ask Us on WhatsApp
-            </a>
-            </div>
-
         </div>
         </section>
     );

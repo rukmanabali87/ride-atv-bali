@@ -228,18 +228,6 @@ export default function CustomerReviews() {
                 ))}
             </div>
             </div>
-
-            {/* CTA */}
-            <div className="mt-10 text-center">
-            <a
-                href="#packages"
-                className="inline-flex items-center gap-2 rounded-full bg-[#34734c] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#285c3c]"
-            >
-                Start Your Adventure
-                <span aria-hidden="true">→</span>
-            </a>
-            </div>
-
         </div>
         </section>
     );

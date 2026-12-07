@@ -10,8 +10,8 @@ export default function classNavbar() {
     const [isVisible, setIsVisible] = useState(true);
 
     const menuItems = [
-        { name: "HOME", href: "#home" },
-        { name: "PACKAGES", href: "#packages" },
+        { name: "HOME", href: "/" },
+        { name: "PACKAGES", href: "/packages" },
         { name: "ABOUT", href: "#about" },
         { name: "BLOG", href: "#blog" },
         { name: "CONTACT", href: "#contact" },
