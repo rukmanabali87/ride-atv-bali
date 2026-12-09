@@ -3,6 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaStar, FaCheckCircle, FaRegClock } from "react-icons/fa";
 import { packages } from "../../data/packages";
+import CustomerReviews from "@/app/components/CustomerReviews";
+import FAQ from "@/app/components/FAQ";
+import ProductGallery from "@/app/components/ProductGallery";
 
 // Membuat halaman statis untuk setiap paket
 export function generateStaticParams() {
@@ -66,16 +69,7 @@ export default async function PackageDetailPage({ params }) {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
 
                     {/* Image */}
-                    <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden">
-                        <Image
-                            src={item.image}
-                            alt={item.title}
-                            fill
-                            priority
-                            sizes="(max-width: 1024px) 100vw, 50vw"
-                            className="object-cover"
-                        />
-                    </div>
+                    <ProductGallery images={item.images} title={item.title} />
 
                     {/* Information */}
                     <div>
@@ -99,25 +93,51 @@ export default async function PackageDetailPage({ params }) {
                             {item.longDescription}
                         </p>
 
+                        
                         {/* Price */}
                         <div className="mt-7 p-5 bg-white border border-[#eae6e0] rounded-xl">
-                            <h2 className="font-bold text-[#201f19] mb-3">
-                                Package Price
-                            </h2>
+                        <h2 className="font-bold text-[#201f19] mb-3">
+                            Package Price
+                        </h2>
 
+                        {item.singlePrice != null && item.tandemPrice != null ? (
+                            <>
                             <p className="text-[#514940]">
                                 Single ATV:
                                 <strong className="ml-2">
-                                    IDR {item.singlePrice}
+                                IDR {item.singlePrice}
                                 </strong>
                             </p>
 
                             <p className="text-[#514940] mt-2">
                                 Tandem ATV:
                                 <strong className="ml-2">
-                                    IDR {item.tandemPrice}
+                                IDR {item.tandemPrice}
                                 </strong>
                             </p>
+                            </>
+                        ) : (
+                            <>
+                            <p className="text-lg font-bold text-[#34734c]">
+                                {item.priceLabel || "Price on Request"}
+                            </p>
+
+                            <p className="text-sm text-[#777168] mt-1">
+                                Contact our team for the latest price and availability.
+                            </p>
+                            </>
+                        )}
+
+                        {item.transfer && (
+                            <div className="mt-4 border-t border-[#eae6e0] pt-4">
+                            <h3 className="font-semibold text-sm text-[#201f19]">
+                                Hotel Transfer
+                            </h3>
+                            <p className="text-sm text-[#625e55] mt-1">
+                                {item.transfer}
+                            </p>
+                            </div>
+                        )}
                         </div>
 
                         <Link
@@ -186,6 +206,10 @@ export default async function PackageDetailPage({ params }) {
                 </section>
 
             </div>
+
+            <CustomerReviews/>
+
+            <FAQ/>
         </main>
     );
 }
