@@ -50,10 +50,6 @@ export const packages = [
         "Natural Surroundings",
         "ATV Experience",
         ],
-
-        singlePrice: null,
-        tandemPrice: null,
-        priceLabel: "Price on Request",
     },
 
     // =====================================================
@@ -106,10 +102,6 @@ export const packages = [
         "Outdoor Adventure",
         "Countryside Exploration",
         ],
-
-        singlePrice: null,
-        tandemPrice: null,
-        priceLabel: "Price on Request",
     },
 
     // =====================================================
@@ -162,10 +154,6 @@ export const packages = [
         "Off-Road Track",
         "Jungle Surroundings",
         ],
-
-        singlePrice: null,
-        tandemPrice: null,
-        priceLabel: "Price on Request",
     },
 
     // =====================================================
@@ -218,10 +206,6 @@ export const packages = [
         "Bali Countryside",
         "ATV Experience",
         ],
-
-        singlePrice: null,
-        tandemPrice: null,
-        priceLabel: "Price on Request",
     },
 
     // =====================================================
@@ -274,10 +258,6 @@ export const packages = [
         "Jungle Bridge",
         "Off-Road Adventure",
         ],
-
-        singlePrice: null,
-        tandemPrice: null,
-        priceLabel: "Price on Request",
     },
 
     // =====================================================
@@ -330,9 +310,5 @@ export const packages = [
         "Natural Surroundings",
         "ATV Experience",
         ],
-
-        singlePrice: null,
-        tandemPrice: null,
-        priceLabel: "Price on Request",
     },
 ];

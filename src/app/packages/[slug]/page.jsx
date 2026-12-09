@@ -1,11 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaStar, FaCheckCircle, FaRegClock } from "react-icons/fa";
 import { packages } from "../../data/packages";
+import { productPricing } from "../../data/pricing";
 import CustomerReviews from "@/app/components/CustomerReviews";
 import FAQ from "@/app/components/FAQ";
 import ProductGallery from "@/app/components/ProductGallery";
+import BookingWidget from "@/app/components/BookingWidget";
 
 // Membuat halaman statis untuk setiap paket
 export function generateStaticParams() {
@@ -45,6 +46,11 @@ export default async function PackageDetailPage({ params }) {
     if (!item) {
         notFound();
     }
+
+    const pricing = productPricing[item.slug] || {
+        currency: "IDR",
+        options: [],
+    };
 
     return (
         <main className="min-h-screen bg-[#fbf9f6] pt-[120px] pb-16 lg:pt-[140px] lg:pb-16">
@@ -93,59 +99,21 @@ export default async function PackageDetailPage({ params }) {
                             {item.longDescription}
                         </p>
 
-                        
-                        {/* Price */}
-                        <div className="mt-7 p-5 bg-white border border-[#eae6e0] rounded-xl">
-                        <h2 className="font-bold text-[#201f19] mb-3">
-                            Package Price
-                        </h2>
-
-                        {item.singlePrice != null && item.tandemPrice != null ? (
-                            <>
-                            <p className="text-[#514940]">
-                                Single ATV:
-                                <strong className="ml-2">
-                                IDR {item.singlePrice}
-                                </strong>
-                            </p>
-
-                            <p className="text-[#514940] mt-2">
-                                Tandem ATV:
-                                <strong className="ml-2">
-                                IDR {item.tandemPrice}
-                                </strong>
-                            </p>
-                            </>
-                        ) : (
-                            <>
-                            <p className="text-lg font-bold text-[#34734c]">
-                                {item.priceLabel || "Price on Request"}
-                            </p>
-
-                            <p className="text-sm text-[#777168] mt-1">
-                                Contact our team for the latest price and availability.
-                            </p>
-                            </>
-                        )}
-
+                        {/* Hotel Transfer Information */}
                         {item.transfer && (
-                            <div className="mt-4 border-t border-[#eae6e0] pt-4">
-                            <h3 className="font-semibold text-sm text-[#201f19]">
-                                Hotel Transfer
-                            </h3>
-                            <p className="text-sm text-[#625e55] mt-1">
-                                {item.transfer}
-                            </p>
+                            <div className="mt-6 rounded-xl border border-[#eae6e0] bg-white p-4">
+                                <h3 className="font-semibold text-sm text-[#201f19]">
+                                    Hotel Transfer
+                                </h3>
+
+                                <p className="mt-1 text-sm text-[#625e55]">
+                                    {item.transfer}
+                                </p>
                             </div>
                         )}
-                        </div>
 
-                        <Link
-                            href="/contact"
-                            className="inline-flex items-center justify-center mt-6 w-full bg-[#34734c] hover:bg-[#285c3c] text-white font-semibold py-4 rounded-full transition-colors"
-                        >
-                            Book This Adventure
-                        </Link>
+                        {/* Booking Widget */}
+                        <BookingWidget product={item} pricing={pricing} />
                     </div>
                 </div>
 
@@ -207,9 +175,9 @@ export default async function PackageDetailPage({ params }) {
 
             </div>
 
-            <CustomerReviews/>
+            <CustomerReviews />
 
-            <FAQ/>
+            <FAQ />
         </main>
     );
 }
