@@ -43,6 +43,8 @@ export default function BookingSummaryForm({ booking }) {
 
     const [errors, setErrors] = useState({});
 
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
     const isOnlinePayment = booking.method === "xendit";
 
     function handleChange(event) {
@@ -59,40 +61,81 @@ export default function BookingSummaryForm({ booking }) {
         }));
     }
 
-    function handleSubmit(event) {
+    
+    async function handleSubmit(event) {
         event.preventDefault();
 
         const newErrors = {};
 
         if (!form.fullName.trim()) {
-        newErrors.fullName = "Full name is required.";
+            newErrors.fullName = "Full name is required.";
         }
 
         if (!form.email.trim()) {
-        newErrors.email = "Email address is required.";
+            newErrors.email = "Email address is required.";
         } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-        newErrors.email = "Please enter a valid email address.";
+            newErrors.email = "Please enter a valid email address.";
         }
 
         if (!form.whatsapp.trim()) {
-        newErrors.whatsapp = "WhatsApp number is required.";
+            newErrors.whatsapp = "WhatsApp number is required.";
         }
 
         if (!form.nationality.trim()) {
-        newErrors.nationality = "Nationality is required.";
+            newErrors.nationality = "Nationality is required.";
         }
 
         setErrors(newErrors);
 
         if (Object.keys(newErrors).length > 0) {
-        return;
+            return;
         }
 
-        // Backend integration will be added in the next stage.
-        alert(
-        "Your contact information is valid. Booking integration will be added in the next stage."
-        );
+        try {
+            setIsSubmitting(true);
+
+            const response = await fetch("/api/booking", {
+            method: "POST",
+                headers: {
+                        "Content-Type": "application/json",
+                    },
+                        body: JSON.stringify({
+                            ...form,
+                            product: booking.product.slug,
+                            date: booking.date,
+                            option: booking.option.id,
+                            pax: booking.pax,
+                            method: booking.method,
+                        }),
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Booking failed.");
+            }
+
+            if (isOnlinePayment) {
+                if (!result.paymentUrl) {
+                    throw new Error("Payment URL was not returned by Xendit.");
+                }
+
+                window.location.assign(result.paymentUrl);
+                return;
+                }
+
+                alert(
+                `Booking saved successfully!\nYour Booking ID: ${result.bookingId}`
+            );
+
+        } catch (error) {
+            console.error(error);
+            alert(error.message || "Unable to submit booking.");
+        } finally {
+            setIsSubmitting(false);
+        }
     }
+
 
     const inputClass =
         "w-full rounded-xl border border-[#e9e7e1] bg-[#fbfaf8] px-4 py-3.5 text-sm text-[#201f19] outline-none transition placeholder:text-[#aaa49b] hover:border-[#d5d1c9] focus:border-[#34734c] focus:bg-white focus:ring-2 focus:ring-[#34734c]/10";
@@ -441,12 +484,15 @@ export default function BookingSummaryForm({ booking }) {
 
                     {/* Submit Button */}
                     <button
-                    type="submit"
-                    className="mt-6 w-full rounded-xl bg-[#34734c] px-5 py-4 text-sm font-bold text-white shadow-md shadow-[#34734c]/15 transition hover:-translate-y-0.5 hover:bg-[#285c3c] hover:shadow-lg"
-                    >
-                    {isOnlinePayment
-                        ? "Continue to Payment"
-                        : "Confirm Booking"}
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="mt-6 w-full rounded-xl bg-[#34734c] px-5 py-4 text-sm font-bold text-white shadow-md shadow-[#34734c]/15 transition hover:-translate-y-0.5 hover:bg-[#285c3c] disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                        {isSubmitting
+                            ? "Saving Your Booking..."
+                            : isOnlinePayment
+                            ? "Continue to Payment"
+                            : "Confirm Booking"}
                     </button>
 
                     <div className="mt-4 flex items-center justify-center gap-2 text-center">
