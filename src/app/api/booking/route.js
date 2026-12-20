@@ -4,6 +4,7 @@ import { appendBooking } from "@/lib/google-sheets";
 import { createPaymentSession } from "@/lib/xendit";
 import { packages } from "@/app/data/packages";
 import { productPricing } from "@/app/data/pricing";
+import { sendBookingReceivedEmail } from "@/lib/email";
 
 function clean(value, maxLength = 500) {
     if (typeof value !== "string") return "";
@@ -181,11 +182,32 @@ export async function POST(request) {
 
         await appendBooking(values);
 
+        // 7. Send booking received email
+        try {
+            await sendBookingReceivedEmail({
+                bookingId,
+                fullName,
+                email,
+                product: product.title,
+                option: option.name,
+                date: selectedDate,
+                pax,
+                totalPrice,
+                paymentMethod: method,
+                paymentUrl,
+            });
+
+            console.log("BOOKING EMAIL SENT:", bookingId);
+        } catch (emailError) {
+            // Do not fail an already saved booking if email delivery fails
+            console.error("BOOKING EMAIL ERROR:", emailError);
+        }
+
         return Response.json({
-        success: true,
-        bookingId,
-        paymentUrl,
-        message: "Booking saved successfully.",
+            success: true,
+            bookingId,
+            paymentUrl,
+            message: "Booking saved successfully.",
         });
 
     } catch (error) {
