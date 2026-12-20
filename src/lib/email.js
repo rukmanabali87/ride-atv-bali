@@ -121,24 +121,24 @@ export async function sendBookingReceivedEmail(booking) {
     `;
 
     const text = `
-Thank you for your booking, ${booking.fullName}!
+        Thank you for your booking, ${booking.fullName}!
 
-Booking ID: ${booking.bookingId}
-Activity: ${booking.product}
-ATV Option: ${booking.option}
-Travel Date: ${formatTravelDate(booking.date)}
-Participants: ${booking.pax}
-Total Price: ${formatIDR(booking.totalPrice)}
-Payment Method: ${isOnlinePayment ? "Online Payment" : "Pay on the Spot"}
+        Booking ID: ${booking.bookingId}
+        Activity: ${booking.product}
+        ATV Option: ${booking.option}
+        Travel Date: ${formatTravelDate(booking.date)}
+        Participants: ${booking.pax}
+        Total Price: ${formatIDR(booking.totalPrice)}
+        Payment Method: ${isOnlinePayment ? "Online Payment" : "Pay on the Spot"}
 
-${
-    isOnlinePayment
-        ? `Complete your payment here: ${booking.paymentUrl}`
-        : "Our team will contact you to confirm availability and payment instructions."
-}
+        ${
+            isOnlinePayment
+                ? `Complete your payment here: ${booking.paymentUrl}`
+                : "Our team will contact you to confirm availability and payment instructions."
+        }
 
-Best regards,
-Ride ATV Bali Team
+        Best regards,
+        Ride ATV Bali Team
     `;
 
     const response = await fetch("https://api.resend.com/emails", {
@@ -167,3 +167,138 @@ Ride ATV Bali Team
 
     return result;
 }
+
+
+export async function sendPaymentConfirmationEmail(booking) {
+    const apiKey = process.env.RESEND_API_KEY;
+    const from = process.env.EMAIL_FROM;
+    const replyTo = process.env.EMAIL_REPLY_TO;
+
+    if (!apiKey || !from) {
+        throw new Error("Resend email configuration is incomplete.");
+    }
+
+    const totalPrice = formatIDR(Number(booking.totalPrice));
+
+    const subject = `Payment Confirmed - ${booking.bookingId}`;
+
+    const html = `
+        <div style="font-family:Arial,sans-serif;max-width:600px;
+                    margin:auto;color:#201f19;line-height:1.6;">
+
+            <div style="background:#285c3c;padding:24px;text-align:center;">
+                <h1 style="color:#ffffff;margin:0;">Ride ATV Bali</h1>
+            </div>
+
+            <div style="padding:28px 20px;">
+                <h2>Payment Successfully Received!</h2>
+
+                <p>
+                    Dear ${escapeHtml(booking.fullName)},
+                </p>
+
+                <p>
+                    We are pleased to confirm that your payment has
+                    been successfully received.
+                </p>
+
+                <div style="background:#f5f5f0;padding:18px;border-radius:8px;">
+                    <h3>Payment Details</h3>
+
+                    <p><strong>Booking ID:</strong>
+                    ${escapeHtml(booking.bookingId)}</p>
+
+                    <p><strong>Activity:</strong>
+                    ${escapeHtml(booking.product)}</p>
+
+                    <p><strong>ATV Option:</strong>
+                    ${escapeHtml(booking.option)}</p>
+
+                    <p><strong>Travel Date:</strong>
+                    ${escapeHtml(formatTravelDate(booking.date))}</p>
+
+                    <p><strong>Participants:</strong>
+                    ${escapeHtml(booking.pax)}</p>
+
+                    <p><strong>Total Paid:</strong> ${escapeHtml(totalPrice)}</p>
+
+                    <p>
+                        <strong>Payment Status:</strong>
+                        <span style="color:#34734c;font-weight:bold;">PAID</span>
+                    </p>
+                </div>
+
+                <p>
+                    Thank you for choosing Ride ATV Bali.
+                    Our team will contact you regarding your
+                    activity arrangements.
+                </p>
+
+                <p>
+                    Please note that payment confirmation does not
+                    necessarily mean your activity schedule has
+                    been confirmed by the operator.
+                </p>
+
+                <p>
+                    Best regards,<br>
+                    <strong>Ride ATV Bali Team</strong>
+                </p>
+            </div>
+
+            <div style="background:#f5f5f0;padding:16px;text-align:center;
+                        font-size:12px;color:#666;">
+                Ride ATV Bali | Bali, Indonesia
+            </div>
+        </div>
+    `;
+
+    const text = `
+        Payment Successfully Received!
+
+        Dear ${booking.fullName},
+
+        Your payment has been successfully received.
+
+        Booking ID: ${booking.bookingId}
+        Activity: ${booking.product}
+        ATV Option: ${booking.option}
+        Travel Date: ${formatTravelDate(booking.date)}
+        Participants: ${booking.pax}
+        Total Paid: ${totalPrice}
+        Payment Status: PAID
+
+        Thank you for choosing Ride ATV Bali.
+
+        Best regards,
+        Ride ATV Bali Team
+    `;
+
+    const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+            "Idempotency-Key": `${booking.bookingId}-payment-confirmation`,
+        },
+        body: JSON.stringify({
+            from,
+            to: [booking.email],
+            ...(replyTo ? { reply_to: replyTo } : {}),
+            subject,
+            html,
+            text,
+        }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            result.message || "Failed to send payment confirmation email."
+        );
+    }
+
+    return result;
+}
+

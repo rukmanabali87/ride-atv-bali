@@ -48,15 +48,91 @@ export async function appendBooking(values) {
     return response.data;
 }
 
+
 export async function updateBookingPayment({
     bookingId,
     paymentStatus,
     paymentId = "",
-    }) {
+}) {
     const sheets = getGoogleSheetsClient();
     const spreadsheetId = getSpreadsheetId();
 
-    // Find booking by Booking ID in column A
+    // Read booking records, including Payment Email Status in W
+    const result = await sheets.spreadsheets.values.get({
+        spreadsheetId,
+        range: "'Bookings'!A:W",
+    });
+
+    const rows = result.data.values || [];
+
+    const rowIndex = rows.findIndex(
+        (row) => row[0] === bookingId
+    );
+
+    if (rowIndex === -1) {
+        throw new Error(`Booking not found: ${bookingId}`);
+    }
+
+    const rowNumber = rowIndex + 1;
+    const row = rows[rowIndex];
+
+    const currentStatus = row[13] || "";
+    const paymentEmailStatus = row[22] || "";
+
+    // Never downgrade a paid booking to expired
+    if (currentStatus === "Paid" && paymentStatus === "Expired") {
+        return {
+            updated: false,
+            reason: "Booking is already paid.",
+            paymentEmailStatus,
+        };
+    }
+
+    const updates = [
+        {
+            range: `'Bookings'!N${rowNumber}`,
+            values: [[paymentStatus]],
+        },
+    ];
+
+    if (paymentId) {
+        updates.push({
+            range: `'Bookings'!T${rowNumber}`,
+            values: [[paymentId]],
+        });
+    }
+
+    await sheets.spreadsheets.values.batchUpdate({
+        spreadsheetId,
+        requestBody: {
+            valueInputOption: "RAW",
+            data: updates,
+        },
+    });
+
+    return {
+        updated: true,
+        bookingId,
+        paymentStatus,
+        paymentId,
+        paymentEmailStatus,
+        booking: {
+            bookingId: row[0] || "",
+            fullName: row[2] || "",
+            email: row[3] || "",
+            product: row[6] || "",
+            date: row[7] || "",
+            option: row[8] || "",
+            pax: row[9] || "",
+            totalPrice: row[11] || "",
+        },
+    };
+}
+
+export async function markPaymentEmailSent(bookingId) {
+    const sheets = getGoogleSheetsClient();
+    const spreadsheetId = getSpreadsheetId();
+
     const result = await sheets.spreadsheets.values.get({
         spreadsheetId,
         range: "'Bookings'!A:A",
@@ -74,49 +150,15 @@ export async function updateBookingPayment({
 
     const rowNumber = rowIndex + 1;
 
-    // Read current payment status in column N
-    const currentResult = await sheets.spreadsheets.values.get({
+    await sheets.spreadsheets.values.update({
         spreadsheetId,
-        range: `'Bookings'!N${rowNumber}`,
-    });
-
-    const currentStatus = currentResult.data.values?.[0]?.[0] || "";
-
-    // Never downgrade a paid booking to expired
-    if (currentStatus === "Paid" && paymentStatus === "Expired") {
-        return {
-        updated: false,
-        reason: "Booking is already paid.",
-        };
-    }
-
-    const updates = [
-        {
-        range: `'Bookings'!N${rowNumber}`,
-        values: [[paymentStatus]],
-        },
-    ];
-
-    // Save Xendit Payment ID in column T when available
-    if (paymentId) {
-        updates.push({
-        range: `'Bookings'!T${rowNumber}`,
-        values: [[paymentId]],
-        });
-    }
-
-    await sheets.spreadsheets.values.batchUpdate({
-        spreadsheetId,
-        requestBody: {
+        range: `'Bookings'!W${rowNumber}`,
         valueInputOption: "RAW",
-        data: updates,
+        requestBody: {
+            values: [["Sent"]],
         },
     });
 
-    return {
-        updated: true,
-        bookingId,
-        paymentStatus,
-        paymentId,
-    };
+    return { updated: true, bookingId, emailStatus: "Sent" };
 }
+

@@ -1,19 +1,23 @@
 import { timingSafeEqual } from "crypto";
-import { updateBookingPayment } from "@/lib/google-sheets";
+
+import {
+    updateBookingPayment,
+    markPaymentEmailSent,
+} from "@/lib/google-sheets";
+
+import {
+    sendPaymentConfirmationEmail,
+} from "@/lib/email";
 
 export const runtime = "nodejs";
 
 function isValidCallbackToken(receivedToken, expectedToken) {
-    if (!receivedToken || !expectedToken) {
-        return false;
-    }
+    if (!receivedToken || !expectedToken) return false;
 
     const received = Buffer.from(receivedToken);
     const expected = Buffer.from(expectedToken);
 
-    if (received.length !== expected.length) {
-        return false;
-    }
+    if (received.length !== expected.length) return false;
 
     return timingSafeEqual(received, expected);
 }
@@ -25,12 +29,12 @@ export async function POST(request) {
         const expectedToken = process.env.XENDIT_WEBHOOK_TOKEN;
 
         if (!isValidCallbackToken(receivedToken, expectedToken)) {
-        console.warn("Rejected webhook: invalid callback token.");
+            console.warn("Rejected webhook: invalid callback token.");
 
-        return Response.json(
-            { message: "Unauthorized webhook." },
-            { status: 401 }
-        );
+            return Response.json(
+                { message: "Unauthorized webhook." },
+                { status: 401 }
+            );
         }
 
         // 2. Read webhook payload
@@ -43,10 +47,10 @@ export async function POST(request) {
         const paymentId = data.payment_id || "";
 
         if (!event || !bookingId) {
-        return Response.json(
-            { message: "Invalid webhook payload." },
-            { status: 400 }
-        );
+            return Response.json(
+                { message: "Invalid webhook payload." },
+                { status: 400 }
+            );
         }
 
         console.log("XENDIT WEBHOOK:", event, bookingId);
@@ -55,67 +59,82 @@ export async function POST(request) {
 
         // 3. Determine verified payment status
         if (event === "payment.capture") {
-        if (data.status !== "SUCCEEDED") {
+            if (data.status !== "SUCCEEDED") {
+                return Response.json({
+                    success: true,
+                    message: "Payment capture event ignored.",
+                });
+            }
+
+            paymentStatus = "Paid";
+        } else if (event === "payment_session.completed") {
+            if (data.status !== "COMPLETED") {
+                return Response.json({
+                    success: true,
+                    message: "Payment session event ignored.",
+                });
+            }
+
+            paymentStatus = "Paid";
+        } else if (event === "payment_session.expired") {
+            if (data.status !== "EXPIRED") {
+                return Response.json({
+                    success: true,
+                    message: "Payment expiration event ignored.",
+                });
+            }
+
+            paymentStatus = "Expired";
+        } else {
             return Response.json({
-            success: true,
-            message: "Payment capture event ignored.",
+                success: true,
+                message: "Event not handled.",
             });
-        }
-
-        paymentStatus = "Paid";
-        }
-
-        else if (event === "payment_session.completed") {
-        if (data.status !== "COMPLETED") {
-            return Response.json({
-            success: true,
-            message: "Payment session event ignored.",
-            });
-        }
-
-        paymentStatus = "Paid";
-        }
-
-        else if (event === "payment_session.expired") {
-        if (data.status !== "EXPIRED") {
-            return Response.json({
-            success: true,
-            message: "Payment expiration event ignored.",
-            });
-        }
-
-        paymentStatus = "Expired";
-        }
-
-        else {
-        // Acknowledge other events without changing booking status
-        return Response.json({
-            success: true,
-            message: "Event not handled.",
-        });
         }
 
         // 4. Update Google Sheets
         const result = await updateBookingPayment({
-        bookingId,
-        paymentStatus,
-        paymentId,
+            bookingId,
+            paymentStatus,
+            paymentId,
         });
 
         console.log("BOOKING PAYMENT UPDATED:", result);
 
+        // 5. Send confirmation only for successful capture
+        if (
+            event === "payment.capture" &&
+            paymentStatus === "Paid" &&
+            result.booking &&
+            result.paymentEmailStatus !== "Sent"
+        ) {
+            const emailResult = await sendPaymentConfirmationEmail(
+                result.booking
+            );
+
+            console.log(
+                "PAYMENT CONFIRMATION EMAIL ACCEPTED:",
+                bookingId,
+                emailResult.id
+            );
+
+            await markPaymentEmailSent(bookingId);
+
+            console.log("PAYMENT EMAIL STATUS UPDATED:", bookingId);
+        }
+
         return Response.json({
-        success: true,
-        message: "Webhook processed successfully.",
-        result,
+            success: true,
+            message: "Webhook processed successfully.",
+            result,
         });
 
     } catch (error) {
         console.error("XENDIT WEBHOOK ERROR:", error);
 
         return Response.json(
-        { message: "Webhook processing failed." },
-        { status: 500 }
+            { message: "Webhook processing failed." },
+            { status: 500 }
         );
     }
 }
