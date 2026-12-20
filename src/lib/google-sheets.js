@@ -37,11 +37,11 @@ export async function appendBooking(values) {
 
     const response = await sheets.spreadsheets.values.append({
         spreadsheetId: getSpreadsheetId(),
-        range: "'Bookings'!A1:S",
+        range: "'Bookings'!A1:V",
         valueInputOption: "USER_ENTERED",
         insertDataOption: "INSERT_ROWS",
         requestBody: {
-        values: [values],
+            values: [values],
         },
     });
 

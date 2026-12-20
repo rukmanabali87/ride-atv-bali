@@ -153,25 +153,30 @@ export async function POST(request) {
 
         // 6. Save booking to Google Sheets
         const values = [
-        bookingId,
-        new Date().toISOString(),
-        fullName,
-        email,
-        whatsapp,
-        nationality,
-        product.title,
-        selectedDate,
-        option.name,
-        pax,
-        pricePerPax,
-        totalPrice,
-        method === "xendit" ? "Online Payment" : "Pay on the Spot",
-        paymentStatus,
-        pickupTime,
-        pickupPoint,
-        note,
-        paymentSessionId,
-        paymentUrl,
+            bookingId,
+            new Date().toISOString(),
+            fullName,
+            email,
+            whatsapp,
+            nationality,
+            product.title,
+            selectedDate,
+            option.name,
+            pax,
+            pricePerPax,
+            totalPrice,
+            method === "xendit" ? "Online Payment" : "Pay on the Spot",
+            paymentStatus,
+            pickupTime,
+            pickupPoint,
+            note,
+            paymentSessionId,
+            paymentUrl,
+
+            // Additional columns
+            "",       // T: Xendit Payment ID
+            "New",    // U: Booking Status
+            "",       // V: Admin Notes
         ];
 
         await appendBooking(values);
