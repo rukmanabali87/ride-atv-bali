@@ -302,3 +302,131 @@ export async function sendPaymentConfirmationEmail(booking) {
     return result;
 }
 
+
+export async function sendBookingConfirmedEmail(booking) {
+    const apiKey = process.env.RESEND_API_KEY;
+    const from = process.env.EMAIL_FROM;
+    const replyTo = process.env.EMAIL_REPLY_TO;
+
+    if (!apiKey || !from) {
+        throw new Error("Resend email configuration is incomplete.");
+    }
+
+    const subject = `Your ATV Booking is Confirmed - ${booking.bookingId}`;
+
+    const html = `
+        <div style="font-family:Arial,sans-serif;max-width:600px;
+                    margin:auto;color:#201f19;line-height:1.6;">
+
+            <div style="background:#285c3c;padding:24px;text-align:center;">
+                <h1 style="color:#ffffff;margin:0;">Ride ATV Bali</h1>
+            </div>
+
+            <div style="padding:28px 20px;">
+                <h2>Your Booking is Confirmed!</h2>
+
+                <p>Dear ${escapeHtml(booking.fullName)},</p>
+
+                <p>
+                    Great news! Your ATV booking has been confirmed by
+                    the Ride ATV Bali team.
+                </p>
+
+                <div style="background:#f5f5f0;padding:18px;border-radius:8px;">
+                    <h3>Confirmed Booking Details</h3>
+
+                    <p><strong>Booking ID:</strong>
+                    ${escapeHtml(booking.bookingId)}</p>
+
+                    <p><strong>Activity:</strong>
+                    ${escapeHtml(booking.product)}</p>
+
+                    <p><strong>ATV Option:</strong>
+                    ${escapeHtml(booking.option)}</p>
+
+                    <p><strong>Travel Date:</strong>
+                    ${escapeHtml(formatTravelDate(booking.date))}</p>
+
+                    <p><strong>Participants:</strong>
+                    ${escapeHtml(booking.pax)}</p>
+
+                    <p><strong>Total Price:</strong>
+                    ${escapeHtml(formatIDR(Number(booking.totalPrice)))}</p>
+                </div>
+
+                <p>
+                    Please make sure to be ready at your agreed pickup
+                    time and location, if hotel transfer is arranged.
+                </p>
+
+                <p>
+                    If you have any questions or need assistance,
+                    simply reply to this email.
+                </p>
+
+                <p>
+                    We look forward to welcoming you in Bali!
+                </p>
+
+                <p>
+                    Best regards,<br>
+                    <strong>Ride ATV Bali Team</strong>
+                </p>
+            </div>
+
+            <div style="background:#f5f5f0;padding:16px;text-align:center;
+                        font-size:12px;color:#666;">
+                Ride ATV Bali | Bali, Indonesia
+            </div>
+        </div>
+    `;
+
+    const text = `
+Your Booking is Confirmed!
+
+Dear ${booking.fullName},
+
+Your ATV booking has been confirmed by the Ride ATV Bali team.
+
+Booking ID: ${booking.bookingId}
+Activity: ${booking.product}
+ATV Option: ${booking.option}
+Travel Date: ${formatTravelDate(booking.date)}
+Participants: ${booking.pax}
+Total Price: ${formatIDR(Number(booking.totalPrice))}
+
+We look forward to welcoming you in Bali!
+
+Best regards,
+Ride ATV Bali Team
+    `;
+
+    const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+            "Idempotency-Key": `${booking.bookingId}-booking-confirmed`,
+        },
+        body: JSON.stringify({
+            from,
+            to: [booking.email],
+            ...(replyTo ? { reply_to: replyTo } : {}),
+            subject,
+            html,
+            text,
+        }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            result.message || "Failed to send booking confirmation email."
+        );
+    }
+
+    return result;
+}
+
+

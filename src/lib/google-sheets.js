@@ -48,7 +48,6 @@ export async function appendBooking(values) {
     return response.data;
 }
 
-
 export async function updateBookingPayment({
     bookingId,
     paymentStatus,
@@ -161,4 +160,61 @@ export async function markPaymentEmailSent(bookingId) {
 
     return { updated: true, bookingId, emailStatus: "Sent" };
 }
+
+export async function getBookingForConfirmation(bookingId) {
+    const sheets = getGoogleSheetsClient();
+    const spreadsheetId = getSpreadsheetId();
+
+    const result = await sheets.spreadsheets.values.get({
+        spreadsheetId,
+        range: "'Bookings'!A:X",
+    });
+
+    const rows = result.data.values || [];
+
+    const rowIndex = rows.findIndex(
+        (row) => row[0] === bookingId
+    );
+
+    if (rowIndex === -1) {
+        throw new Error(`Booking not found: ${bookingId}`);
+    }
+
+    const row = rows[rowIndex];
+
+    return {
+        bookingId: row[0] || "",
+        fullName: row[2] || "",
+        email: row[3] || "",
+        product: row[6] || "",
+        date: row[7] || "",
+        option: row[8] || "",
+        pax: row[9] || "",
+        totalPrice: row[11] || "",
+        paymentMethod: row[12] || "",
+        paymentStatus: row[13] || "",
+        bookingStatus: row[20] || "",
+        confirmationEmailStatus: row[23] || "",
+        rowNumber: rowIndex + 1,
+    };
+}
+
+export async function updateBookingConfirmationEmailStatus({
+    rowNumber,
+    status,
+}) {
+    const sheets = getGoogleSheetsClient();
+
+    await sheets.spreadsheets.values.update({
+        spreadsheetId: getSpreadsheetId(),
+        range: `'Bookings'!X${rowNumber}`,
+        valueInputOption: "RAW",
+        requestBody: {
+            values: [[status]],
+        },
+    });
+
+    return { updated: true, status };
+}
+
 
