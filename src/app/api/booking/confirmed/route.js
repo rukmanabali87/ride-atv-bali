@@ -1,11 +1,5 @@
-import {
-    getBookingForConfirmation,
-    updateBookingConfirmationEmailStatus,
-} from "@/lib/google-sheets";
-
-import {
-    sendBookingConfirmedEmail,
-} from "@/lib/email";
+import { getBookingForConfirmation, updateBookingConfirmationEmailStatus, } from "@/lib/google-sheets";
+import { sendBookingConfirmedEmail, sendAdminBookingNotification, } from "@/lib/email";
 
 export const runtime = "nodejs";
 
@@ -91,6 +85,27 @@ export async function POST(request) {
             });
 
             console.log("BOOKING CONFIRMATION EMAIL STATUS UPDATED:", bookingId);
+
+            // Notify admin separately after customer confirmation email is accepted.
+            try {
+                const adminEmailResult = await sendAdminBookingNotification({
+                    event: "booking-confirmed",
+                    booking,
+                });
+
+                console.log(
+                    "ADMIN BOOKING CONFIRMED EMAIL SENT:",
+                    bookingId,
+                    adminEmailResult.id
+                );
+            } catch (adminEmailError) {
+                // Customer confirmation remains successful if admin email fails.
+                console.error(
+                    "ADMIN BOOKING CONFIRMED EMAIL ERROR:",
+                    bookingId,
+                    adminEmailError
+                );
+            }
 
             return Response.json({
                 success: true,

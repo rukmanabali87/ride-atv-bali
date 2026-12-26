@@ -1,13 +1,6 @@
 import { timingSafeEqual } from "crypto";
-
-import {
-    updateBookingPayment,
-    markPaymentEmailSent,
-} from "@/lib/google-sheets";
-
-import {
-    sendPaymentConfirmationEmail,
-} from "@/lib/email";
+import { updateBookingPayment, markPaymentEmailSent, } from "@/lib/google-sheets";
+import { sendPaymentConfirmationEmail, sendAdminBookingNotification, } from "@/lib/email";
 
 export const runtime = "nodejs";
 
@@ -101,7 +94,36 @@ export async function POST(request) {
 
         console.log("BOOKING PAYMENT UPDATED:", result);
 
-        // 5. Send confirmation only for successful capture
+        // 5. Notify admin once per successful capture event.
+        // Resend idempotency key protects retries from duplicate admin emails.
+        if (
+            event === "payment.capture" &&
+            paymentStatus === "Paid" &&
+            result.booking
+        ) {
+            try {
+                const adminEmailResult = await sendAdminBookingNotification({
+                    event: "payment-received",
+                    booking: {
+                        ...result.booking,
+                        paymentMethod: "Online Payment",
+                        paymentStatus: "Paid",
+                        bookingStatus: result.booking.bookingStatus || "New",
+                    },
+                });
+
+                console.log(
+                    "ADMIN PAYMENT EMAIL SENT:",
+                    bookingId,
+                    adminEmailResult.id
+                );
+            } catch (adminEmailError) {
+                // Do not block Xendit webhook processing due to admin email failure.
+                console.error("ADMIN PAYMENT EMAIL ERROR:", bookingId, adminEmailError);
+            }
+        }
+
+        // 6. Send customer confirmation only for successful capture
         if (
             event === "payment.capture" &&
             paymentStatus === "Paid" &&

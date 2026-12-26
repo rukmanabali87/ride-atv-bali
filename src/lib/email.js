@@ -430,3 +430,132 @@ Ride ATV Bali Team
 }
 
 
+// Internal notification email for Ride ATV Bali admin.
+export async function sendAdminBookingNotification({
+    event,
+    booking,
+}) {
+    const apiKey = process.env.RESEND_API_KEY;
+    const from = process.env.EMAIL_FROM;
+    const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL;
+
+    if (!apiKey || !from || !adminEmail) {
+        throw new Error("Admin notification email configuration is incomplete.");
+    }
+
+    const eventLabels = {
+        "new-booking": "New Booking Received",
+        "payment-received": "Payment Received",
+        "booking-confirmed": "Booking Confirmed",
+    };
+
+    const eventLabel = eventLabels[event];
+
+    if (!eventLabel) {
+        throw new Error(`Unsupported admin notification event: ${event}`);
+    }
+
+    const paymentMethod =
+        booking.paymentMethod === "xendit" ||
+        booking.paymentMethod === "Online Payment"
+            ? "Online Payment"
+            : "Pay on the Spot";
+
+    const totalPrice = formatIDR(Number(booking.totalPrice || 0));
+    const subject = `${eventLabel} - ${booking.bookingId}`;
+
+    const details = [
+        ["Booking ID", booking.bookingId],
+        ["Customer", booking.fullName],
+        ["Customer Email", booking.email],
+        ["WhatsApp", booking.whatsapp || "Not provided"],
+        ["Nationality", booking.nationality || "Not provided"],
+        ["Activity", booking.product],
+        ["ATV Option", booking.option],
+        ["Travel Date", booking.date ? formatTravelDate(booking.date) : "Not provided"],
+        ["Participants", booking.pax],
+        ["Total Price", totalPrice],
+        ["Payment Method", paymentMethod],
+        ["Payment Status", booking.paymentStatus || "Not provided"],
+        ["Booking Status", booking.bookingStatus || "Not provided"],
+        ["Pickup Time", booking.pickupTime || "Not provided"],
+        ["Pickup Point", booking.pickupPoint || "Not provided"],
+        ["Customer Note", booking.note || "None"],
+    ];
+
+    const detailRows = details.map(([label, value]) => `
+        <tr>
+            <td style="padding:9px 10px;border-bottom:1px solid #e8e5df;
+                color:#6b665e;width:38%;vertical-align:top;">
+                <strong>${escapeHtml(label)}</strong>
+            </td>
+            <td style="padding:9px 10px;border-bottom:1px solid #e8e5df;
+                color:#201f19;vertical-align:top;">
+                ${escapeHtml(value)}
+            </td>
+        </tr>
+    `).join("");
+
+    const html = `
+        <div style="font-family:Arial,sans-serif;max-width:640px;
+                    margin:auto;color:#201f19;line-height:1.6;">
+            <div style="background:#285c3c;padding:22px;text-align:center;">
+                <h1 style="color:#ffffff;margin:0;">Ride ATV Bali</h1>
+                <p style="color:#e8f0e9;margin:5px 0 0;">Admin Booking Notification</p>
+            </div>
+            <div style="padding:24px 18px;">
+                <h2 style="margin-top:0;">${escapeHtml(eventLabel)}</h2>
+                <p>A booking event requires your attention. Details are below.</p>
+                <table style="width:100%;border-collapse:collapse;
+                    background:#fbf9f6;">
+                    ${detailRows}
+                </table>
+                <p style="margin-top:22px;">
+                    Please review the booking database in Google Sheets
+                    and take any necessary action.
+                </p>
+            </div>
+            <div style="background:#f5f5f0;padding:14px;text-align:center;
+                        font-size:12px;color:#666;">
+                Ride ATV Bali | Internal Notification
+            </div>
+        </div>
+    `;
+
+    const text = [
+        eventLabel,
+        "",
+        ...details.map(([label, value]) => `${label}: ${value}`),
+        "",
+        "Please review the booking database in Google Sheets.",
+    ].join("\n");
+
+    // Stable key prevents duplicate messages when the same event is retried.
+    const idempotencyKey = `${booking.bookingId}-${event}-admin`;
+
+    const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+            "Idempotency-Key": idempotencyKey,
+        },
+        body: JSON.stringify({
+            from,
+            to: [adminEmail],
+            subject,
+            html,
+            text,
+        }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            result.message || `Failed to send ${eventLabel} admin notification.`
+        );
+    }
+
+    return result;
+}

@@ -4,7 +4,10 @@ import { appendBooking } from "@/lib/google-sheets";
 import { createPaymentSession } from "@/lib/xendit";
 import { packages } from "@/app/data/packages";
 import { productPricing } from "@/app/data/pricing";
-import { sendBookingReceivedEmail } from "@/lib/email";
+import {
+    sendBookingReceivedEmail,
+    sendAdminBookingNotification,
+} from "@/lib/email";
 
 function clean(value, maxLength = 500) {
     if (typeof value !== "string") return "";
@@ -199,8 +202,41 @@ export async function POST(request) {
 
             console.log("BOOKING EMAIL SENT:", bookingId);
         } catch (emailError) {
-            // Do not fail an already saved booking if email delivery fails
+            // Do not fail an already saved booking if customer email fails
             console.error("BOOKING EMAIL ERROR:", emailError);
+        }
+
+        // 8. Notify admin separately; notification failure must not fail booking.
+        try {
+            const adminEmailResult = await sendAdminBookingNotification({
+                event: "new-booking",
+                booking: {
+                    bookingId,
+                    fullName,
+                    email,
+                    whatsapp,
+                    nationality,
+                    product: product.title,
+                    option: option.name,
+                    date: selectedDate,
+                    pax,
+                    totalPrice,
+                    paymentMethod: method,
+                    paymentStatus,
+                    bookingStatus: "New",
+                    pickupTime,
+                    pickupPoint,
+                    note,
+                },
+            });
+
+            console.log(
+                "ADMIN NEW BOOKING EMAIL SENT:",
+                bookingId,
+                adminEmailResult.id
+            );
+        } catch (adminEmailError) {
+            console.error("ADMIN NEW BOOKING EMAIL ERROR:", bookingId, adminEmailError);
         }
 
         return Response.json({
