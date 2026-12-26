@@ -12,7 +12,7 @@ function getGoogleSheetsClient() {
         email,
         key: privateKey,
         scopes: [
-        "https://www.googleapis.com/auth/spreadsheets",
+            "https://www.googleapis.com/auth/spreadsheets",
         ],
     });
 
@@ -32,6 +32,10 @@ function getSpreadsheetId() {
     return id;
 }
 
+// =====================================================
+// APPEND NEW BOOKING
+// =====================================================
+
 export async function appendBooking(values) {
     const sheets = getGoogleSheetsClient();
 
@@ -47,6 +51,10 @@ export async function appendBooking(values) {
 
     return response.data;
 }
+
+// =====================================================
+// UPDATE PAYMENT STATUS
+// =====================================================
 
 export async function updateBookingPayment({
     bookingId,
@@ -94,6 +102,7 @@ export async function updateBookingPayment({
         },
     ];
 
+    // Save Xendit Payment ID in column T
     if (paymentId) {
         updates.push({
             range: `'Bookings'!T${rowNumber}`,
@@ -109,24 +118,39 @@ export async function updateBookingPayment({
         },
     });
 
+    // Return complete booking information for email notifications
     return {
         updated: true,
         bookingId,
         paymentStatus,
         paymentId,
         paymentEmailStatus,
+
         booking: {
             bookingId: row[0] || "",
             fullName: row[2] || "",
             email: row[3] || "",
+            whatsapp: row[4] || "",
+            nationality: row[5] || "",
             product: row[6] || "",
             date: row[7] || "",
             option: row[8] || "",
             pax: row[9] || "",
+            pricePerPax: row[10] || "",
             totalPrice: row[11] || "",
+            paymentMethod: row[12] || "",
+            paymentStatus: paymentStatus,
+            pickupTime: row[14] || "",
+            pickupPoint: row[15] || "",
+            note: row[16] || "",
+            bookingStatus: row[20] || "",
         },
     };
 }
+
+// =====================================================
+// MARK PAYMENT EMAIL AS SENT
+// =====================================================
 
 export async function markPaymentEmailSent(bookingId) {
     const sheets = getGoogleSheetsClient();
@@ -158,8 +182,16 @@ export async function markPaymentEmailSent(bookingId) {
         },
     });
 
-    return { updated: true, bookingId, emailStatus: "Sent" };
+    return {
+        updated: true,
+        bookingId,
+        emailStatus: "Sent",
+    };
 }
+
+// =====================================================
+// GET BOOKING FOR CONFIRMATION EMAIL
+// =====================================================
 
 export async function getBookingForConfirmation(bookingId) {
     const sheets = getGoogleSheetsClient();
@@ -186,18 +218,30 @@ export async function getBookingForConfirmation(bookingId) {
         bookingId: row[0] || "",
         fullName: row[2] || "",
         email: row[3] || "",
+        whatsapp: row[4] || "",
+        nationality: row[5] || "",
         product: row[6] || "",
         date: row[7] || "",
         option: row[8] || "",
         pax: row[9] || "",
+        pricePerPax: row[10] || "",
         totalPrice: row[11] || "",
         paymentMethod: row[12] || "",
         paymentStatus: row[13] || "",
+        pickupTime: row[14] || "",
+        pickupPoint: row[15] || "",
+        note: row[16] || "",
         bookingStatus: row[20] || "",
+        adminNotes: row[21] || "",
+        paymentEmailStatus: row[22] || "",
         confirmationEmailStatus: row[23] || "",
         rowNumber: rowIndex + 1,
     };
 }
+
+// =====================================================
+// UPDATE BOOKING CONFIRMATION EMAIL STATUS
+// =====================================================
 
 export async function updateBookingConfirmationEmailStatus({
     rowNumber,
@@ -214,7 +258,8 @@ export async function updateBookingConfirmationEmailStatus({
         },
     });
 
-    return { updated: true, status };
+    return {
+        updated: true,
+        status,
+    };
 }
-
-
