@@ -593,19 +593,20 @@ export default function BookingSummaryForm({ booking }) {
                         {/* Action Buttons */}
                         <div className="mt-6 flex flex-col gap-3">
 
-                            <a
-                                href="/"
+                            <button
+                                type="button"
+                                onClick={() => window.location.assign("/")}
                                 className="flex w-full items-center justify-center rounded-xl bg-[#34734c] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#34734c]/15 transition hover:bg-[#285c3c]"
                             >
                                 Back to Homepage
-                            </a>
+                            </button>
 
                             <button
                                 type="button"
-                                onClick={() => setSuccessBookingId(null)}
+                                onClick={() => window.location.assign("/")}
                                 className="w-full rounded-xl px-5 py-3 text-sm font-semibold text-[#777168] transition hover:bg-[#f5f4f0]"
                             >
-                                Close
+                                Close & Return to Home
                             </button>
 
                         </div>
