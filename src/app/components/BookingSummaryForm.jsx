@@ -45,6 +45,8 @@ export default function BookingSummaryForm({ booking }) {
 
     const [isSubmitting, setIsSubmitting] = useState(false);
 
+    const [successBookingId, setSuccessBookingId] = useState(null);
+
     const isOnlinePayment = booking.method === "xendit";
 
     function handleChange(event) {
@@ -122,11 +124,9 @@ export default function BookingSummaryForm({ booking }) {
 
                 window.location.assign(result.paymentUrl);
                 return;
-                }
-
-                alert(
-                `Booking saved successfully!\nYour Booking ID: ${result.bookingId}`
-            );
+            }
+   
+            setSuccessBookingId(result.bookingId);
 
         } catch (error) {
             console.error(error);
@@ -512,6 +512,107 @@ export default function BookingSummaryForm({ booking }) {
             </aside>
             </form>
         </div>
+
+        {/* SUCCESS BOOKING MODAL */}
+        {successBookingId && (
+            <div
+                className="fixed inset-0 z-[100] flex items-center justify-center bg-[#17251c]/60 px-4 py-6 backdrop-blur-sm"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="booking-success-title"
+            >
+                <div className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl">
+
+                    {/* Header */}
+                    <div className="relative flex flex-col items-center bg-[#34734c] px-6 pb-10 pt-9 text-center">
+
+                        <button
+                            type="button"
+                            onClick={() => setSuccessBookingId(null)}
+                            aria-label="Close modal"
+                            className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
+                        >
+                            <span className="text-xl leading-none">&times;</span>
+                        </button>
+
+                        <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full border border-white/30 bg-white/15">
+                            <FaCheckCircle className="text-5xl text-white" />
+                        </div>
+
+                        <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/75">
+                            Booking Received
+                        </p>
+
+                        <h2
+                            id="booking-success-title"
+                            className="mt-2 text-2xl font-extrabold text-white"
+                        >
+                            You&apos;re Almost There!
+                        </h2>
+
+                        <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/85">
+                            Your Bali ATV adventure request has been successfully submitted.
+                        </p>
+                    </div>
+
+                    {/* Content */}
+                    <div className="px-6 pb-7 pt-6 text-center">
+
+                        <p className="text-sm text-[#777168]">
+                            Your Booking Reference
+                        </p>
+
+                        <div className="mt-3 rounded-xl border border-dashed border-[#34734c]/40 bg-[#f3f7f2] px-4 py-4">
+                            <p className="break-all text-base font-extrabold tracking-wide text-[#285c3c]">
+                                {successBookingId}
+                            </p>
+                        </div>
+
+                        {/* Booking Status */}
+                        <div className="mt-5 flex items-start gap-3 rounded-xl bg-[#faf8f3] p-4 text-left">
+
+                            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f1e8d5] text-[#a4772d]">
+                                <FaClock />
+                            </span>
+
+                            <div>
+                                <p className="text-sm font-bold text-[#34332e]">
+                                    Awaiting Confirmation
+                                </p>
+
+                                <p className="mt-1 text-xs leading-relaxed text-[#777168]">
+                                    Our team will review your booking and contact you to confirm the details.
+                                </p>
+                            </div>
+                        </div>
+
+                        <p className="mt-5 text-xs leading-relaxed text-[#89847b]">
+                            Please keep your booking reference for future communication with our team.
+                        </p>
+
+                        {/* Action Buttons */}
+                        <div className="mt-6 flex flex-col gap-3">
+
+                            <a
+                                href="/"
+                                className="flex w-full items-center justify-center rounded-xl bg-[#34734c] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#34734c]/15 transition hover:bg-[#285c3c]"
+                            >
+                                Back to Homepage
+                            </a>
+
+                            <button
+                                type="button"
+                                onClick={() => setSuccessBookingId(null)}
+                                className="w-full rounded-xl px-5 py-3 text-sm font-semibold text-[#777168] transition hover:bg-[#f5f4f0]"
+                            >
+                                Close
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        )}
         </main>
     );
 }
