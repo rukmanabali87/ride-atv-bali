@@ -528,8 +528,8 @@ export default function BookingSummaryForm({ booking }) {
 
                         <button
                             type="button"
-                            onClick={() => setSuccessBookingId(null)}
-                            aria-label="Close modal"
+                            onClick={() => window.location.assign("/")}
+                            aria-label="Return to homepage"
                             className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
                         >
                             <span className="text-xl leading-none">&times;</span>
