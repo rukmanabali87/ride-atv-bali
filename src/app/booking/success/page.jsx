@@ -183,15 +183,15 @@ export default async function BookingSuccessPage({ searchParams }) {
 
                             <a
                                 href={`https://wa.me/6282233083081?text=${encodeURIComponent(
-                                    `Hello Ride ATV Bali Team!
+`Hello Ride ATV Bali Team!
 
-                                I have just completed the payment process and would like to check my booking payment status.
+I have just completed the payment process and would like to check my booking payment status.
 
-                                My Booking ID: ${bookingId}
+My Booking ID: ${bookingId}
 
-                                Could you please help me verify my payment?
+Could you please help me verify my payment?
 
-                                Thank you!`
+Thank you!`
                                     )}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
