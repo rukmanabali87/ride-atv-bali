@@ -1,20 +1,20 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { FaWhatsapp } from "react-icons/fa";
-import { FiMenu, FiX, FiChevronDown } from "react-icons/fi";
+import { FiMenu, FiX, FiChevronDown, FiArrowUpRight } from "react-icons/fi";
 
-export default function classNavbar() {
+export default function Navbar() {
     const [isToggle, setToggle] = useState(false);
     const [isVisible, setIsVisible] = useState(true);
 
     const menuItems = [
         { name: "HOME", href: "/" },
         { name: "PACKAGES", href: "/packages" },
-        { name: "ABOUT", href: "#about" },
-        { name: "BLOG", href: "#blog" },
-        { name: "CONTACT", href: "#contact" },
+        { name: "ABOUT", href: "/about" },
+        { name: "FAQ", href: "/#faq" },
+        { name: "CONTACT", href: "/contact" },
     ];
 
     useEffect(() => {
@@ -23,16 +23,11 @@ export default function classNavbar() {
         const handleScroll = () => {
             const currentScrollY = window.scrollY;
 
-            // Navbar selalu terlihat di bagian paling atas
             if (currentScrollY < 80) {
                 setIsVisible(true);
-            }
-            // Scroll ke bawah: sembunyikan Navbar
-            else if (currentScrollY > lastScrollY && !isToggle) {
+            } else if (currentScrollY > lastScrollY && !isToggle) {
                 setIsVisible(false);
-            }
-            // Scroll ke atas: tampilkan Navbar
-            else if (currentScrollY < lastScrollY) {
+            } else if (currentScrollY < lastScrollY) {
                 setIsVisible(true);
             }
 
@@ -54,7 +49,6 @@ export default function classNavbar() {
 
     return (
         <>
-            {/* NAVBAR */}
             <nav
                 className={`
                     fixed top-0 left-0 w-full
@@ -66,15 +60,16 @@ export default function classNavbar() {
                 `}
             >
                 <div className="max-w-[1150px] mx-auto px-6 lg:px-10">
-
                     <div className="grid grid-cols-[1fr_auto_1fr] items-center h-[80px]">
-
                         {/* LOGO */}
                         <div className="flex items-center justify-start">
                             <Link href="/" className="inline-flex items-center">
-                                <img
+                                <Image
                                     src="/images/logo-ride-atv-bali.png"
-                                    alt="Quad ATV Bali"
+                                    alt="Ride ATV Bali"
+                                    width={150}
+                                    height={48}
+                                    priority
                                     className="h-[48px] w-auto object-contain"
                                 />
                             </Link>
@@ -82,7 +77,7 @@ export default function classNavbar() {
 
                         {/* DESKTOP MENU */}
                         <div className="hidden lg:flex items-center justify-center">
-                            <ul className="flex items-center gap-12 xl:gap-10 list-none mb-0">
+                            <ul className="flex items-center gap-10 list-none mb-0">
                                 {menuItems.map((item) => (
                                     <li key={item.name}>
                                         <Link
@@ -99,11 +94,11 @@ export default function classNavbar() {
                         {/* BOOK NOW */}
                         <div className="hidden lg:flex justify-end">
                             <Link
-                                href="/contact"
-                                className="inline-flex items-center gap-2 bg-[#34734c] hover:bg-[#285c3c] text-white px-6 py-3 rounded-full text-[16px] font-semibold transition-all duration-300"
+                                href="/packages"
+                                className="inline-flex items-center gap-2 bg-[#34734c] hover:bg-[#285c3c] text-white px-6 py-3 rounded-full text-[15px] font-semibold transition-all duration-300"
                             >
-                                <FaWhatsapp className="text-[22px]" />
                                 <span>Book Now</span>
+                                <FiArrowUpRight className="text-[19px]" />
                             </Link>
                         </div>
 
@@ -121,7 +116,6 @@ export default function classNavbar() {
                                 {isToggle ? <FiX /> : <FiMenu />}
                             </button>
                         </div>
-
                     </div>
 
                     {/* MOBILE MENU */}
@@ -142,22 +136,20 @@ export default function classNavbar() {
 
                                 <li>
                                     <Link
-                                        href="/contact"
+                                        href="/packages"
                                         onClick={() => setToggle(false)}
-                                        className="inline-flex items-center justify-center gap-3 bg-[#34734c] text-white px-7 py-4 rounded-full font-semibold"
+                                        className="inline-flex items-center justify-center gap-2 bg-[#34734c] text-white px-7 py-3.5 rounded-full font-semibold"
                                     >
-                                        <FaWhatsapp className="text-xl" />
                                         Book Now
+                                        <FiArrowUpRight className="text-lg" />
                                     </Link>
                                 </li>
                             </ul>
                         </div>
                     )}
-
                 </div>
             </nav>
 
-            {/* SHOW NAVBAR BUTTON */}
             {!isVisible && (
                 <button
                     type="button"

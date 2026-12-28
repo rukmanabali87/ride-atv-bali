@@ -9,30 +9,30 @@ const features = [
     {
         id: 1,
         icon: FaShieldHalved,
-        title: "Safety First",
+        title: "Full Safety & Gear Included",
         description:
-            "Enjoy your adventure with a safety briefing and protective equipment before riding.",
+            "Every ride includes sanitized helmets, rubber boots, a guided practice lap, and basic activity insurance.",
     },
     {
         id: 2,
         icon: FaUsers,
-        title: "Professional Guides",
+        title: "Expert Local ATV Guides",
         description:
-            "Get guidance and assistance throughout your ATV adventure in Bali.",
+            "Friendly English-speaking instructors lead your group, assist beginners, and help capture photos along the track.",
     },
     {
         id: 3,
         icon: FaTree,
-        title: "Scenic Jungle Trails",
+        title: "6 Iconic Ubud Trails",
         description:
-            "Discover exciting trails through tropical forests and beautiful natural landscapes.",
+            "Ride through Gorilla Face Cave, Dragon Cave, Elephant Tunnel, jungle waterfalls, rice fields, and mud circuits.",
     },
     {
         id: 4,
         icon: FaCalendarCheck,
-        title: "Easy Booking",
+        title: "Flexible Online Booking",
         description:
-            "Plan your ATV experience easily by contacting our team through WhatsApp.",
+            "See transparent group pricing instantly—pay securely online via Xendit or reserve now and pay on the spot.",
     },
 ];
 
@@ -43,10 +43,7 @@ export default function WhyChooseUs() {
             className="bg-[#fbf9f6] px-5 py-16 sm:py-20 lg:py-20"
         >
             <div className="mx-auto max-w-7xl">
-
-                {/* SECTION HEADER */}
                 <div className="mb-10 grid items-end gap-6 lg:grid-cols-2 lg:gap-12">
-
                     <div>
                         <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#34734c]/20 bg-[#34734c]/5 px-4 py-2">
                             <span className="h-2 w-2 rounded-full bg-[#34734c]" />
@@ -65,19 +62,15 @@ export default function WhyChooseUs() {
 
                     <div className="lg:pb-2">
                         <p className="max-w-xl text-sm leading-7 text-[#514940] sm:text-base lg:ml-auto">
-                            Discover the thrill of Bali's tropical trails
-                            with an adventure designed to make every ride
-                            memorable. From the moment you arrive until
-                            the end of your ride, make every moment count.
+                            We partner directly with Ubud and Gianyar&apos;s best
+                            private quad bike tracks so you get authentic off-road
+                            trails, well-maintained automatic ATVs, hot showers,
+                            post-ride lunch, and hassle-free booking.
                         </p>
                     </div>
-
                 </div>
 
-
-                {/* FEATURE CARDS */}
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-
                     {features.map((feature) => {
                         const Icon = feature.icon;
 
@@ -86,8 +79,6 @@ export default function WhyChooseUs() {
                                 key={feature.id}
                                 className="group rounded-2xl border border-[#e9e5dd] bg-white p-7 transition-all duration-300 hover:-translate-y-2 hover:border-[#34734c]/30 hover:shadow-xl sm:p-8"
                             >
-
-                                {/* ICON */}
                                 <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#34734c]/10 transition-colors duration-300 group-hover:bg-[#34734c]">
                                     <Icon
                                         size={25}
@@ -95,7 +86,6 @@ export default function WhyChooseUs() {
                                     />
                                 </div>
 
-                                {/* CONTENT */}
                                 <h3 className="mb-3 text-xl font-bold text-[#201f19]">
                                     {feature.title}
                                 </h3>
@@ -104,15 +94,11 @@ export default function WhyChooseUs() {
                                     {feature.description}
                                 </p>
 
-                                {/* DECORATIVE LINE */}
                                 <div className="mt-7 h-1 w-10 rounded-full bg-[#34734c] transition-all duration-300 group-hover:w-20" />
-
                             </div>
                         );
                     })}
-
                 </div>
-
             </div>
         </section>
     );

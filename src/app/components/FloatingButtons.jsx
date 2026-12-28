@@ -1,12 +1,12 @@
-
 "use client";
 
 import { FaWhatsapp, FaArrowUp } from "react-icons/fa6";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 export default function FloatingButtons() {
     const whatsappNumber = "6282233083081";
     const message = encodeURIComponent(
-        "Hello! I'm interested in booking an ATV adventure in Bali."
+        "Hello Ride ATV Bali! I'm interested in booking an ATV adventure in Bali."
     );
 
     const scrollToTop = () => {
@@ -18,7 +18,6 @@ export default function FloatingButtons() {
 
     return (
         <>
-            {/* BACK TO TOP */}
             <button
                 onClick={scrollToTop}
                 aria-label="Back to top"
@@ -27,17 +26,15 @@ export default function FloatingButtons() {
                 <FaArrowUp size={17} />
             </button>
 
-            {/* WHATSAPP FLOATING BUTTON */}
             <a
                 href={`https://wa.me/${whatsappNumber}?text=${message}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("floating_button")}
                 aria-label="Chat with us on WhatsApp"
                 className="fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#34734c] text-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-[#285c3c]"
             >
                 <FaWhatsapp size={24} />
-
-                {/* PULSE EFFECT */}
                 <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#34734c] opacity-20" />
             </a>
         </>

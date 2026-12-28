@@ -1,40 +1,15 @@
-const reviews = [
-    {
-        id: 1,
-        name: "Guest Name",
-        country: "Australia",
-        review: "Add actual customer review here.",
-        date: "December 2026",
-        initial: "G",
-        image: null,
-    },
-    {
-        id: 2,
-        name: "Guest Name",
-        country: "United Kingdom",
-        review: "Add actual customer review here.",
-        date: "December 2026",
-        initial: "G",
-        image: null,
-    },
-    {
-        id: 3,
-        name: "Guest Name",
-        country: "Germany",
-        review: "Add actual customer review here.",
-        date: "December 2026",
-        initial: "G",
-        image: null,
-    },
-    {
-        id: 4,
-        name: "Guest Name",
-        country: "Germany",
-        review: "Add actual customer review here.",
-        date: "December 2026",
-        initial: "G",
-        image: null,
-    },
-];
+// Add verified guest reviews here once collected from real customers (Google Maps / WhatsApp / Email).
+// When empty ([]), the CustomerReviews section automatically hides itself so placeholder text never appears on the live site.
+// Example entry:
+// {
+//     id: 1,
+//     name: "Sarah M.",
+//     country: "Australia",
+//     review: "Amazing muddy track through the Gorilla Cave and waterfall! Guides took great care of us.",
+//     date: "December 2026",
+//     initial: "S",
+//     image: null,
+// }
+const reviews = [];
 
 export default reviews;

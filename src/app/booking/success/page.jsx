@@ -1,4 +1,14 @@
 import Link from "next/link";
+import BookingConversionTracker from "@/app/components/BookingConversionTracker";
+
+export const metadata = {
+    title: "Booking Received",
+    description: "Thank you for booking your Bali ATV adventure with Ride ATV Bali.",
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 export default async function BookingSuccessPage({ searchParams }) {
     const params = await searchParams;
@@ -6,6 +16,7 @@ export default async function BookingSuccessPage({ searchParams }) {
 
     return (
         <main className="relative min-h-screen overflow-hidden bg-[#fbf9f6] px-5 pb-20 pt-32">
+            <BookingConversionTracker bookingId={bookingId} />
 
             {/* Background Decoration */}
             <div className="pointer-events-none absolute -right-32 top-24 h-80 w-80 rounded-full bg-[#34734c]/5 blur-3xl" />

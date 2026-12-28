@@ -1,4 +1,3 @@
-
 export const packages = [
     // =====================================================
     // 1. GREEN BALI ATV SILAKARANG
@@ -6,49 +5,63 @@ export const packages = [
     {
         id: 1,
         slug: "green-bali-atv-silakarang",
-        vendor: "Green Bali ATV",
-        badge: "JUNGLE ADVENTURE",
-        image: "/images/packages/keep-all-atv/1.jpg",
+        vendor: "Green Bali Adventure",
+        badge: "DRAGON CAVE & WATERFALL",
+        categories: ["cave_tunnel", "waterfall", "silakarang"],
+        image: "/images/gallery/atv-jungle-ride.jpg",
         images: [
+            "/images/gallery/atv-jungle-ride.jpg",
             "/images/packages/keep-all-atv/1.jpg",
-            "/images/packages/keep-all-atv/2.jpg",
+            "/images/gallery/atv-water-splash.jpg",
+            "/images/gallery/atv-rice-field.jpg",
             "/images/packages/keep-all-atv/3.jpg",
-            "/images/packages/keep-all-atv/4.jpg",
             "/images/packages/keep-all-atv/5.jpg",
-            "/images/packages/keep-all-atv/6.jpg",
         ],
 
-        title: "Green Bali ATV Silakarang – Jungle Adventure",
+        title: "Green Bali ATV Silakarang – Dragon Cave & Waterfall Ride",
 
-        location: "Silakarang, Gianyar, Bali",
-        duration: "To be confirmed",
+        location: "Silakarang, Singapadu (15 mins South of Ubud)",
+        duration: "1 – 1.5 Hours Ride (2.5 Hours Total)",
+
+        singlePrice: 500000,
+        tandemPrice: 700000,
 
         description:
-        "Discover an exciting ATV experience in Silakarang, Bali. Ride through natural countryside surroundings and enjoy an outdoor adventure designed for travelers who want to explore Bali on four wheels.",
+            "Ride through Silakarang's famous carved Dragon Cave tunnel, natural river waterfalls, emerald rice terraces, and fun mud trenches just 15 minutes south of Ubud.",
 
         longDescription:
-        "Discover an ATV adventure with Green Bali ATV in Silakarang. Enjoy an outdoor ride through the countryside and experience the excitement of exploring Bali on an all-terrain vehicle. Please contact our team to confirm the exact route, riding duration, available sessions, and package facilities before booking.",
+            "Experience one of South Ubud's most popular quad bike routes with Green Bali Adventure in Silakarang. Designed for both first-time riders and thrill-seekers, this varied off-road circuit takes you across scenic Balinese rice paddies, shaded bamboo forests, splashy river crossings, a refreshing waterfall stop, and an iconic stone-carved Dragon Cave tunnel—finished off with mud trenches, hot showers, and a freshly prepared Indonesian lunch.",
 
         transfer:
-        "Optional hotel transfer is available at an additional cost. Pickup area and price must be confirmed before booking.",
+            "Optional private hotel pickup & drop-off is available across Ubud, Sanur, Seminyak, Canggu, Kuta, and Nusa Dua at an additional transport fee.",
 
         rating: null,
         reviews: null,
 
-        sessions: [],
+        sessions: [
+            "09:00 AM",
+            "10:00 AM",
+            "11:00 AM",
+            "01:00 PM",
+            "02:00 PM",
+            "03:00 PM",
+        ],
 
         includes: [
-        "ATV Ride",
-        "Safety Briefing – subject to vendor confirmation",
-        "Professional Guide – subject to vendor confirmation",
-        "Safety Equipment – subject to vendor confirmation",
+            "Automatic 250cc ATV Quad Bike (Single or Tandem)",
+            "Safety Helmet & Waterproof Rubber Boots",
+            "Professional English-Speaking ATV Guide",
+            "Pre-Ride Safety Briefing & Practice Loop",
+            "Welcome Drink & Post-Ride Indonesian Lunch",
+            "Hot Showers, Clean Towels, Lockers & Changing Rooms",
+            "Operator Activity Insurance Coverage",
         ],
 
         highlights: [
-        "Silakarang Countryside",
-        "Off-Road Adventure",
-        "Natural Surroundings",
-        "ATV Experience",
+            "Carved Dragon Cave Tunnel",
+            "River & Waterfall Crossings",
+            "Silakarang Rice Terraces",
+            "Mud Pits & Bamboo Trails",
         ],
     },
 
@@ -58,49 +71,60 @@ export const packages = [
     {
         id: 2,
         slug: "icon-atv-silakarang",
-        vendor: "ICON ATV",
-        badge: "ATV EXPERIENCE",
-        image: "/images/packages/keep-all-atv/1.jpg",
+        vendor: "ICON ATV Bali",
+        badge: "CAVE TUNNEL & MUD CIRCUIT",
+        categories: ["cave_tunnel", "waterfall", "silakarang"],
+        image: "/images/gallery/atv-water-splash.jpg",
         images: [
-            "/images/packages/keep-all-atv/1.jpg",
+            "/images/gallery/atv-water-splash.jpg",
             "/images/packages/keep-all-atv/2.jpg",
-            "/images/packages/keep-all-atv/3.jpg",
+            "/images/gallery/atv-muddy-trail.jpg",
+            "/images/gallery/atv-rice-field.jpg",
             "/images/packages/keep-all-atv/4.jpg",
-            "/images/packages/keep-all-atv/5.jpg",
             "/images/packages/keep-all-atv/6.jpg",
         ],
 
-        title: "ICON ATV Silakarang – Bali Off-Road Experience",
+        title: "ICON ATV Silakarang – Illuminated Cave & Jungle Quad Bike",
 
-        location: "Silakarang, Gianyar, Bali",
-        duration: "To be confirmed",
+        location: "Silakarang, Gianyar (South Ubud Area)",
+        duration: "1.5 Hours Ride (3 Hours Total)",
+
+        singlePrice: 500000,
+        tandemPrice: 700000,
 
         description:
-        "Enjoy an exciting off-road ATV experience with ICON ATV in Silakarang, Bali. Explore the countryside on an all-terrain vehicle and add an outdoor adventure to your Bali holiday.",
+            "Conquer ICON ATV's dynamic Silakarang trail featuring an illuminated limestone cave tunnel, river splashes, jungle waterfall, subak rice fields, and technical mud drift circuits.",
 
         longDescription:
-        "Explore Silakarang with ICON ATV and enjoy an outdoor ATV experience in Bali. This package is designed for travelers who want to discover the area on an all-terrain vehicle. Please contact our team to confirm the exact route, riding duration, available sessions, and package facilities before booking.",
+            "ICON ATV Bali delivers an action-packed 90-minute quad bike adventure in the heart of Silakarang, Gianyar. After a quick orientation and test lap on automatic 250cc–350cc ATVs, follow your local instructor through traditional village paths, green subak rice terraces, shallow river streams, jungle waterfall mist, an atmospheric illuminated cave tunnel, and exciting clay mud circuits built for off-road fun.",
 
         transfer:
-        "Optional hotel transfer is available at an additional cost. Pickup area and price must be confirmed before booking.",
+            "Optional private round-trip hotel transfer can be arranged from Ubud, Kuta, Seminyak, Canggu, Sanur, and surrounding Bali areas upon request.",
 
         rating: null,
         reviews: null,
 
-        sessions: [],
+        sessions: [
+            "09:00 AM",
+            "11:30 AM",
+            "02:00 PM",
+        ],
 
         includes: [
-        "ATV Ride",
-        "Safety Briefing – subject to vendor confirmation",
-        "Professional Guide – subject to vendor confirmation",
-        "Safety Equipment – subject to vendor confirmation",
+            "Automatic 250cc–350cc Quad Bike (Single or Tandem)",
+            "Sanitized Safety Helmet & Protective Rubber Boots",
+            "Experienced English-Speaking ATV Instructor",
+            "Safety Briefing & Dedicated Practice Track",
+            "Welcome Drink & Warm Post-Ride Lunch",
+            "Showers, Fresh Towels, Secure Lockers & Changing Rooms",
+            "Basic Activity Medical Insurance",
         ],
 
         highlights: [
-        "Silakarang Experience",
-        "Off-Road ATV Ride",
-        "Outdoor Adventure",
-        "Countryside Exploration",
+            "Illuminated Limestone Cave",
+            "Jungle Waterfall & River Stream",
+            "Mud Drift & Splash Circuit",
+            "Subak Rice Terraces",
         ],
     },
 
@@ -110,49 +134,63 @@ export const packages = [
     {
         id: 3,
         slug: "keep-all-atv-gorilla-cave",
-        vendor: "Keep All ATV",
-        badge: "CAVE ADVENTURE",
-        image: "/images/packages/keep-all-atv/1.jpg",
+        vendor: "KeepAll Bali Adventure",
+        badge: "GORILLA CAVE & INFINITY POOL",
+        categories: ["gorilla", "waterfall", "silakarang"],
+        image: "/images/gallery/atv-stone-cave.jpg",
         images: [
+            "/images/gallery/atv-stone-cave.jpg",
             "/images/packages/keep-all-atv/1.jpg",
             "/images/packages/keep-all-atv/2.jpg",
             "/images/packages/keep-all-atv/3.jpg",
             "/images/packages/keep-all-atv/4.jpg",
             "/images/packages/keep-all-atv/5.jpg",
-            "/images/packages/keep-all-atv/6.jpg",
         ],
 
-        title: "Keep All ATV – Gorilla Cave & Legong Tunnel Adventure",
+        title: "KeepAll ATV Ubud – Gorilla Cave, Legong Tunnel & Pool",
 
-        location: "Gianyar, Bali",
-        duration: "To be confirmed",
+        location: "Singapadu, Gianyar (Ubud Area, Bali)",
+        duration: "1.5 Hours Full Track (3 Hours Total)",
+
+        singlePrice: 500000,
+        tandemPrice: 700000,
 
         description:
-        "Get ready for an ATV adventure with Keep All ATV. Discover the Gorilla Cave and Legong Tunnel, with an exciting combination of off-road riding and natural surroundings.",
+            "Ride directly into the iconic giant Gorilla Face Cave and sculpted Balinese Legong Tunnel, splash through waterfalls and mud trails, then unwind at the basecamp infinity pool.",
 
         longDescription:
-        "Discover the Keep All ATV experience in Bali. The product highlights include the Gorilla Cave and Legong Tunnel, along with off-road riding. Please contact our team to confirm the exact route, riding duration, available sessions, and which facilities are included in the selected package.",
+            "KeepAll Bali Adventure combines dramatic Balinese stone artistry with thrilling jungle off-roading. Over a 90-minute private track ride in Singapadu near Ubud, you will drive through the towering carved Gorilla Face Cave, pass beneath intricate Legong stone carvings inside the jungle tunnel, splash across shallow rivers and misty waterfalls, and tackle muddy puddles—followed by lunch and relaxing access to the basecamp infinity pool.",
 
         transfer:
-        "Optional hotel transfer is available at an additional cost. Pickup area and price must be confirmed before booking.",
+            "Optional private air-conditioned hotel pickup & drop-off is available at an extra charge depending on your hotel zone in Bali.",
 
         rating: null,
         reviews: null,
 
-        sessions: [],
+        sessions: [
+            "08:30 AM",
+            "10:00 AM",
+            "11:30 AM",
+            "01:00 PM",
+            "02:30 PM",
+            "03:30 PM",
+        ],
 
         includes: [
-        "ATV Ride",
-        "Safety Briefing – subject to vendor confirmation",
-        "Professional Guide – subject to vendor confirmation",
-        "Safety Equipment – subject to vendor confirmation",
+            "Automatic Quad Bike (Single Rider or 2-Person Tandem)",
+            "Safety Helmet & Waterproof Gumboots",
+            "English-Speaking Guide, Safety Briefing & Test Ride",
+            "Welcome Drink, Mineral Water & Indonesian Lunch",
+            "Complimentary Basecamp Infinity Pool Access",
+            "Hot Showers, Towels, Lockers & Changing Facilities",
+            "Operator Activity Insurance Coverage",
         ],
 
         highlights: [
-        "Gorilla Face Cave",
-        "Legong Tunnel",
-        "Off-Road Track",
-        "Jungle Surroundings",
+            "Giant Gorilla Face Cave",
+            "Carved Balinese Legong Tunnel",
+            "River & Misty Waterfall",
+            "Basecamp Infinity Pool Access",
         ],
     },
 
@@ -162,49 +200,62 @@ export const packages = [
     {
         id: 4,
         slug: "dadi-atv-bali-adventure",
-        vendor: "Dadi ATV",
-        badge: "OFF-ROAD ADVENTURE",
-        image: "/images/packages/keep-all-atv/1.jpg",
+        vendor: "Dadi Bali Adventure",
+        badge: "HIGHLAND JUNGLE & GORILLA TUNNEL",
+        categories: ["gorilla", "waterfall", "payangan"],
+        image: "/images/gallery/atv-muddy-trail.jpg",
         images: [
-            "/images/packages/keep-all-atv/1.jpg",
-            "/images/packages/keep-all-atv/2.jpg",
+            "/images/gallery/atv-muddy-trail.jpg",
             "/images/packages/keep-all-atv/3.jpg",
-            "/images/packages/keep-all-atv/4.jpg",
+            "/images/gallery/atv-jungle-ride.jpg",
             "/images/packages/keep-all-atv/5.jpg",
+            "/images/gallery/atv-rice-field.jpg",
             "/images/packages/keep-all-atv/6.jpg",
         ],
 
-        title: "Dadi ATV – Bali Off-Road Adventure",
+        title: "Dadi Bali ATV Payangan – Gorilla Statue & Highland Jungle",
 
-        location: "Bali – exact riding location to be confirmed",
-        duration: "To be confirmed",
+        location: "Payangan, North Ubud, Gianyar",
+        duration: "1 – 1.5 Hours Ride (3 Hours Total)",
+
+        singlePrice: 500000,
+        tandemPrice: 700000,
 
         description:
-        "Experience the thrill of riding an ATV with Dadi ATV in Bali. Enjoy an outdoor off-road activity and discover a different side of the island.",
+            "Escape to cooler North Ubud highlands in Payangan on a 5–7 km natural jungle trail featuring a giant Gorilla Statue tunnel, river crossings, rice fields, and muddy forest slopes.",
 
         longDescription:
-        "Enjoy an ATV experience with Dadi ATV in Bali. This product introduces an outdoor off-road adventure for couples, friends, and travelers looking to add an active experience to their holiday. Please contact our team to confirm the riding location, route highlights, duration, available sessions, and package facilities.",
+            "Located in the lush cool highlands of Melinggih Kelod, Payangan (20–30 minutes north of central Ubud), Dadi Bali Adventure offers an authentic 5–7 km off-road trail away from busy city traffic. Ride automatic 250cc quad bikes past panoramic emerald rice terraces, dense bamboo groves, river streams, hidden jungle waterfalls, muddy forest slopes, and the signature Gorilla Statue & jungle tunnel photo landmark.",
 
         transfer:
-        "Optional hotel transfer is available at an additional cost. Pickup area and price must be confirmed before booking.",
+            "Optional private hotel pickup & drop-off is available across Ubud and South Bali resorts; contact our team or note your hotel during checkout for transport rates.",
 
         rating: null,
         reviews: null,
 
-        sessions: [],
+        sessions: [
+            "09:00 AM",
+            "10:30 AM",
+            "12:00 PM",
+            "01:30 PM",
+            "03:00 PM",
+        ],
 
         includes: [
-        "ATV Ride",
-        "Safety Briefing – subject to vendor confirmation",
-        "Professional Guide – subject to vendor confirmation",
-        "Safety Equipment – subject to vendor confirmation",
+            "250cc Automatic ATV Quad Bike (Single or Tandem)",
+            "Safety Helmet & Rubber Boots",
+            "Professional English-Speaking Trail Instructor",
+            "Pre-Ride Safety Briefing & Practice Session",
+            "Welcome Drink & Local Indonesian Lunch",
+            "Hot/Cold Showers, Towel & Locker Facilities",
+            "Basic Personal Accident Insurance",
         ],
 
         highlights: [
-        "Off-Road ATV Ride",
-        "Outdoor Adventure",
-        "Bali Countryside",
-        "ATV Experience",
+            "Gorilla Statue & Jungle Tunnel",
+            "5–7 km North Ubud Highland Trail",
+            "River & Waterfall Crossings",
+            "Payangan Rice Terraces & Bamboo Forest",
         ],
     },
 
@@ -214,49 +265,62 @@ export const packages = [
     {
         id: 5,
         slug: "pertiwi-atv-bali-adventure",
-        vendor: "Pertiwi ATV",
-        badge: "JUNGLE & TUNNEL",
-        image: "/images/packages/keep-all-atv/1.jpg",
+        vendor: "Pertiwi Quad Adventure",
+        badge: "ELEPHANT TUNNEL & LONG TRACK",
+        categories: ["cave_tunnel", "waterfall"],
+        image: "/images/gallery/atv-rice-field.jpg",
         images: [
-            "/images/packages/keep-all-atv/1.jpg",
-            "/images/packages/keep-all-atv/2.jpg",
-            "/images/packages/keep-all-atv/3.jpg",
+            "/images/gallery/atv-rice-field.jpg",
             "/images/packages/keep-all-atv/4.jpg",
-            "/images/packages/keep-all-atv/5.jpg",
-            "/images/packages/keep-all-atv/6.jpg",
+            "/images/gallery/atv-water-splash.jpg",
+            "/images/packages/keep-all-atv/1.jpg",
+            "/images/gallery/atv-muddy-trail.jpg",
+            "/images/packages/keep-all-atv/2.jpg",
         ],
 
-        title: "Pertiwi ATV – Elephant Tunnel & Jungle Adventure",
+        title: "Pertiwi Quad Adventure – Elephant Tunnel & Private Jungle Track",
 
-        location: "Bongkasa Pertiwi, Badung, Bali",
-        duration: "To be confirmed",
+        location: "Bongkasa Pertiwi, Badung (20 mins West of Ubud)",
+        duration: "1.5 – 2 Hours Ride (3.5 Hours Total)",
+
+        singlePrice: 500000,
+        tandemPrice: 700000,
 
         description:
-        "Explore Bali's countryside with an ATV ride at Pertiwi ATV. Discover an outdoor adventure with distinctive track features, including the Elephant Tunnel and jungle surroundings.",
+            "Tackle one of Bali's longest non-repeating private quad bike tracks in Bongkasa Pertiwi—featuring the Elephant Tunnel, wooden jungle bridges, rainforest hills, waterfalls, and mud zones.",
 
         longDescription:
-        "Explore the Pertiwi ATV experience in Bali. The product highlights include the Elephant Tunnel and jungle-themed track features. Please contact our team to confirm the exact route, riding duration, available sessions, and which facilities are included in the selected package.",
+            "Pertiwi Quad Adventure in Bongkasa Pertiwi Village (near Ubud) is renowned for its expansive, non-repeating private off-road trail. Instead of looping a short circuit, you travel continuously through authentic rural Bali villages, lush rice fields, steep 'Jurassic' rainforest climbs, wooden bridges, dark Elephant Tunnel caverns, river splashes, and high-energy mud zones—suitable for beginners and experienced riders alike.",
 
         transfer:
-        "Optional hotel transfer is available at an additional cost. Pickup area and price must be confirmed before booking.",
+            "Optional air-conditioned hotel pickup & drop-off is available from Ubud, Canggu, Seminyak, Kuta, Sanur, and Nusa Dua at an additional cost.",
 
         rating: null,
         reviews: null,
 
-        sessions: [],
+        sessions: [
+            "09:00 AM",
+            "10:30 AM",
+            "12:00 PM",
+            "01:30 PM",
+            "02:30 PM",
+        ],
 
         includes: [
-        "ATV Ride",
-        "Safety Briefing – subject to vendor confirmation",
-        "Professional Guide – subject to vendor confirmation",
-        "Safety Equipment – subject to vendor confirmation",
+            "Automatic ATV Quad Bike (Single or Tandem)",
+            "Protective Safety Helmet & Rubber Boots",
+            "Experienced English-Speaking ATV Guide",
+            "Safety Orientation & Warm-Up Practice",
+            "Welcome Drink, Mineral Water & Buffet Lunch",
+            "Hot Showers, Clean Towels, Lockers & Changing Rooms",
+            "Personal Accident Insurance Coverage",
         ],
 
         highlights: [
-        "Elephant Tunnel",
-        "Jungle Track",
-        "Jungle Bridge",
-        "Off-Road Adventure",
+            "Carved Elephant Tunnel & Caverns",
+            "Long Non-Repeating Private Track",
+            "Rainforest Bridges & Waterfall",
+            "Mud Splash Zones & Village Views",
         ],
     },
 
@@ -267,48 +331,61 @@ export const packages = [
         id: 6,
         slug: "alasan-adventure-atv-bali",
         vendor: "Alasan Adventure",
-        badge: "ATV EXPEDITION",
-        image: "/images/packages/keep-all-atv/1.jpg",
+        badge: "GORILLA CAVE & CRETYA SUNSET",
+        categories: ["gorilla", "waterfall", "payangan"],
+        image: "/images/atv/atv-jungle-hero.jpg",
         images: [
-            "/images/packages/keep-all-atv/1.jpg",
-            "/images/packages/keep-all-atv/2.jpg",
-            "/images/packages/keep-all-atv/3.jpg",
-            "/images/packages/keep-all-atv/4.jpg",
+            "/images/atv/atv-jungle-hero.jpg",
+            "/images/gallery/atv-stone-cave.jpg",
             "/images/packages/keep-all-atv/5.jpg",
+            "/images/gallery/atv-muddy-trail.jpg",
             "/images/packages/keep-all-atv/6.jpg",
+            "/images/gallery/atv-water-splash.jpg",
         ],
 
-        title: "Alasan Adventure – Bali ATV Expedition",
+        title: "Alasan Adventure Ubud – Gorilla Cave & Cretya Sunset Pool",
 
-        location: "Bresela, Payangan, Gianyar, Bali",
-        duration: "To be confirmed",
+        location: "Bresela, Payangan, Ubud, Gianyar",
+        duration: "1.5 Hours (7–8 km Track)",
+
+        singlePrice: 500000,
+        tandemPrice: 700000,
 
         description:
-        "Enjoy an ATV adventure with Alasan Adventure in Bali. Explore a combination of outdoor terrain and off-road tracks for an exciting addition to your Bali holiday.",
+            "Explore a premier 7–8 km Ubud jungle trail through the iconic Gorilla Cave, giant bamboo forests, waterfalls, and mud pools—complete with lunch and Cretya Sunset Pool Bar access.",
 
         longDescription:
-        "Discover the Alasan Adventure ATV experience in Bali. This product is presented as an outdoor ATV expedition with off-road riding. Please contact our team to confirm the exact route, riding duration, available sessions, and which facilities are included in the selected package.",
+            "Set amidst the tropical valleys of Bresela, Payangan (Ubud), Alasan Adventure is one of Bali's signature premium quad bike experiences. Navigate a thrilling 7–8 km trail featuring the famous giant Gorilla Face Cave, towering bamboo forests, river streams, waterfall splashes, and deep mud pools. After showering off, refuel with a set-menu lunch and enjoy complimentary entry to relax and swim at Cretya Sunset Pool Bar.",
 
         transfer:
-        "Optional hotel transfer is available at an additional cost. Pickup area and price must be confirmed before booking.",
+            "Optional private round-trip hotel transfer is available from Ubud and all major South Bali tourist hubs at an extra fee.",
 
         rating: null,
         reviews: null,
 
-        sessions: [],
+        sessions: [
+            "08:30 AM",
+            "09:30 AM",
+            "10:30 AM",
+            "01:00 PM",
+            "02:00 PM",
+        ],
 
         includes: [
-        "ATV Ride",
-        "Safety Briefing – subject to vendor confirmation",
-        "Professional Guide – subject to vendor confirmation",
-        "Safety Equipment – subject to vendor confirmation",
+            "Modern Automatic ATV Quad Bike & Fuel (Single or Tandem)",
+            "Safety Helmet & Protective Gumboots",
+            "Professional Field Guide & Safety Briefing",
+            "Welcome Drink & Post-Ride Set Menu Lunch",
+            "Complimentary Access to Cretya Sunset Pool Bar",
+            "Lockers, Hot Showers, Clean Towels & Changing Rooms",
+            "Activity Safety Insurance Coverage",
         ],
 
         highlights: [
-        "Off-Road ATV Track",
-        "Outdoor Expedition",
-        "Natural Surroundings",
-        "ATV Experience",
+            "Iconic Gorilla Face Cave",
+            "7–8 km Jungle, River & Mud Track",
+            "Cretya Sunset Pool Bar Entry",
+            "Giant Bamboo Forest & Waterfall",
         ],
     },
 ];

@@ -6,8 +6,12 @@ import { productPricing } from "../data/pricing";
 import BookingSummaryForm from "../components/BookingSummaryForm";
 
 export const metadata = {
-    title: "Booking Summary | Ride ATV Bali",
-    description: "Complete your ATV booking at Ride ATV Bali.",
+    title: "Booking Summary",
+    description: "Complete your Bali ATV quad bike booking at Ride ATV Bali.",
+    robots: {
+        index: false,
+        follow: false,
+    },
 };
 
 export default async function BookingPage({ searchParams }) {
