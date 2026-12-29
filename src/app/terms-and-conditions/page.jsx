@@ -84,11 +84,7 @@ export default function TermsPage() {
                             4. Hotel Transfers
                         </h2>
                         <p className="mt-2">
-                            Base ticket prices are self-arrival rates at the
-                            selected ATV basecamp unless stated otherwise.
-                            Optional private hotel pickup and drop-off can be
-                            arranged at an additional fee based on your hotel
-                            zone in Bali.
+                            Guests may select either Self-Arrival directly at the selected ATV basecamp (no extra charge) or Private Round-Trip Hotel Pickup & Drop-Off at IDR 350,000 per private car (up to 6 passengers per car) covering major Bali tourist areas.
                         </p>
                     </section>
 

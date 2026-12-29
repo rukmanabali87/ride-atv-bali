@@ -94,6 +94,8 @@ export async function sendBookingReceivedEmail(booking) {
                     <p><strong>Participants:</strong>
                     ${escapeHtml(booking.pax)}</p>
 
+                    ${booking.pickupPoint ? `<p><strong>Arrival / Pickup:</strong> ${escapeHtml(booking.pickupPoint)}${booking.pickupTime ? ` (${escapeHtml(booking.pickupTime)})` : ""}</p>` : ""}
+
                     <p><strong>Total Price:</strong>
                     ${escapeHtml(formatIDR(booking.totalPrice))}</p>
 
@@ -128,6 +130,7 @@ export async function sendBookingReceivedEmail(booking) {
         ATV Option: ${booking.option}
         Travel Date: ${formatTravelDate(booking.date)}
         Participants: ${booking.pax}
+        Arrival / Pickup: ${booking.pickupPoint || "-"}${booking.pickupTime ? ` (${booking.pickupTime})` : ""}
         Total Price: ${formatIDR(booking.totalPrice)}
         Payment Method: ${isOnlinePayment ? "Online Payment" : "Pay on the Spot"}
 

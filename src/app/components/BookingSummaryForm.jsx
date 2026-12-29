@@ -12,6 +12,7 @@ import {
     FaShieldAlt,
     FaCheckCircle,
     FaWhatsapp,
+    FaCarSide,
 } from "react-icons/fa";
 import { trackBookingConversion, trackWhatsAppClick } from "@/lib/analytics";
 
@@ -33,6 +34,10 @@ function formatDate(date) {
 }
 
 export default function BookingSummaryForm({ booking }) {
+    const [transferMode, setTransferMode] = useState(
+        booking.transferType === "pickup" ? "pickup" : "self"
+    );
+
     const [form, setForm] = useState({
         fullName: "",
         email: "",
@@ -48,6 +53,14 @@ export default function BookingSummaryForm({ booking }) {
     const [successBookingId, setSuccessBookingId] = useState(null);
 
     const isOnlinePayment = booking.method === "xendit";
+    const isPickup = transferMode === "pickup";
+
+    const pricePerCar = booking.transferConfig?.pricePerCar ?? 350000;
+    const maxPaxPerCar = booking.transferConfig?.maxPaxPerCar ?? 6;
+    const transferCars = isPickup ? Math.ceil(booking.pax / maxPaxPerCar) : 0;
+    const transferPrice = isPickup ? transferCars * pricePerCar : 0;
+    const liveTotalPrice = booking.atvPrice + transferPrice;
+    const livePricePerPax = liveTotalPrice / booking.pax;
 
     function handleChange(event) {
         const { name, value } = event.target;
@@ -86,6 +99,11 @@ export default function BookingSummaryForm({ booking }) {
             newErrors.nationality = "Nationality is required.";
         }
 
+        if (isPickup && !form.pickupPoint.trim()) {
+            newErrors.pickupPoint =
+                "Please enter your hotel name & area for pickup.";
+        }
+
         setErrors(newErrors);
 
         if (Object.keys(newErrors).length > 0) {
@@ -106,6 +124,7 @@ export default function BookingSummaryForm({ booking }) {
                     date: booking.date,
                     option: booking.option.id,
                     pax: booking.pax,
+                    transfer: transferMode,
                     method: booking.method,
                 }),
             });
@@ -120,7 +139,7 @@ export default function BookingSummaryForm({ booking }) {
                 sessionStorage.setItem(
                     `rideatvbali_booking_${result.bookingId}`,
                     JSON.stringify({
-                        totalPrice: booking.totalPrice,
+                        totalPrice: liveTotalPrice,
                         currency: booking.currency,
                         product: booking.product.title,
                     })
@@ -133,9 +152,11 @@ export default function BookingSummaryForm({ booking }) {
                 bookingId: result.bookingId,
                 productSlug: booking.product.slug,
                 productTitle: booking.product.title,
-                optionName: booking.option.name,
+                optionName: `${booking.option.name} (${
+                    isPickup ? "With Hotel Pickup" : "Self-Arrival"
+                })`,
                 pax: booking.pax,
-                totalPrice: booking.totalPrice,
+                totalPrice: liveTotalPrice,
                 currency: booking.currency,
                 method: booking.method,
             });
@@ -196,7 +217,14 @@ export default function BookingSummaryForm({ booking }) {
 
     const whatsappConfirmUrl = successBookingId
         ? `https://wa.me/6282233083081?text=${encodeURIComponent(
-              `Hello Ride ATV Bali Team!\n\nI have submitted a Pay-on-the-Spot booking and would like to confirm my slot:\n• Booking ID: ${successBookingId}\n• Package: ${booking.product.title}\n• Option: ${booking.option.name}\n• Date: ${booking.date}\n• Travelers: ${booking.pax} person(s)\n\nThank you!`
+              `Hello Ride ATV Bali Team!\n\nI have submitted a Pay-on-the-Spot booking and would like to confirm my slot:\n• Booking ID: ${successBookingId}\n• Package: ${booking.product.title}\n• Option: ${booking.option.name}\n• Arrival: ${
+                  isPickup
+                      ? `With Hotel Pickup (${transferCars} Car - ${form.pickupPoint})`
+                      : "Self-Arrival at Basecamp"
+              }\n• Date: ${booking.date}\n• Travelers: ${booking.pax} person(s)\n• Total: ${formatPrice(
+                  liveTotalPrice,
+                  booking.currency
+              )}\n\nThank you!`
           )}`
         : "#";
 
@@ -340,61 +368,157 @@ export default function BookingSummaryForm({ booking }) {
                             </div>
                         </div>
 
-                        {/* Preferred Time & Optional Pickup Information */}
-                        {booking.product.transfer && (
-                            <>
-                                <div className="my-8 border-t border-dashed border-[#e8e5de]" />
-
-                                <SectionHeading
-                                    number="02"
-                                    title="Preferred Session & Hotel Transfer (Optional)"
-                                    description="Leave hotel blank if arriving directly at basecamp by your own transport. Optional private hotel transfer carries an extra fee based on area."
-                                />
-
-                                <div className="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
-                                    <div>
-                                        <FieldLabel>
-                                            Preferred Session / Pickup Time
-                                        </FieldLabel>
-                                        <div className="relative">
-                                            <FaClock className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#99948a]" />
-                                            <input
-                                                type="time"
-                                                name="pickupTime"
-                                                value={form.pickupTime}
-                                                onChange={handleChange}
-                                                className={`${inputClass} pl-11`}
-                                            />
-                                        </div>
-                                    </div>
-
-                                    <div>
-                                        <FieldLabel>
-                                            Hotel Name &amp; Area (Optional)
-                                        </FieldLabel>
-                                        <div className="relative">
-                                            <FaMapMarkerAlt className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#99948a]" />
-                                            <input
-                                                type="text"
-                                                name="pickupPoint"
-                                                value={form.pickupPoint}
-                                                onChange={handleChange}
-                                                placeholder="Self-arrival or enter hotel name"
-                                                className={`${inputClass} pl-11`}
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                            </>
-                        )}
-
-                        {/* Additional Requests */}
+                        {/* STEP 02: ARRIVAL & PICKUP */}
                         <div className="my-8 border-t border-dashed border-[#e8e5de]" />
 
                         <SectionHeading
-                            number={booking.product.transfer ? "03" : "02"}
+                            number="02"
+                            title="Arrival &amp; Hotel Transfer Option"
+                            description="Confirm whether you are meeting directly at basecamp or adding private round-trip hotel pickup."
+                        />
+
+                        {/* Transfer Checkboxes */}
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 mb-6">
+                            <label
+                                htmlFor="checkout-transfer-self"
+                                className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-all ${
+                                    !isPickup
+                                        ? "border-[#34734c] bg-[#f4f8f3] ring-1 ring-[#34734c]/25"
+                                        : "border-[#e5e1da] bg-[#fbfaf8] hover:border-[#c9c3b8]"
+                                }`}
+                            >
+                                <input
+                                    id="checkout-transfer-self"
+                                    type="checkbox"
+                                    checked={!isPickup}
+                                    onChange={() => {
+                                        setTransferMode("self");
+                                        setErrors((prev) => ({
+                                            ...prev,
+                                            pickupPoint: "",
+                                        }));
+                                    }}
+                                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-[#bfbab0] accent-[#34734c]"
+                                />
+                                <div className="min-w-0 flex-1">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <span className="text-sm font-bold text-[#201f19]">
+                                            Self-Arrival
+                                        </span>
+                                        <span className="text-xs font-bold text-[#34734c]">
+                                            Free
+                                        </span>
+                                    </div>
+                                    <p className="mt-1 text-xs text-[#625e55]">
+                                        Come directly to basecamp on your own.
+                                    </p>
+                                </div>
+                            </label>
+
+                            <label
+                                htmlFor="checkout-transfer-pickup"
+                                className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-all ${
+                                    isPickup
+                                        ? "border-[#34734c] bg-[#f4f8f3] ring-1 ring-[#34734c]/25"
+                                        : "border-[#e5e1da] bg-[#fbfaf8] hover:border-[#c9c3b8]"
+                                }`}
+                            >
+                                <input
+                                    id="checkout-transfer-pickup"
+                                    type="checkbox"
+                                    checked={isPickup}
+                                    onChange={() => setTransferMode("pickup")}
+                                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-[#bfbab0] accent-[#34734c]"
+                                />
+                                <div className="min-w-0 flex-1">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <span className="text-sm font-bold text-[#201f19]">
+                                            With Hotel Pickup
+                                        </span>
+                                        <span className="text-xs font-bold text-[#34734c]">
+                                            +{formatPrice(pricePerCar, booking.currency)}/car
+                                        </span>
+                                    </div>
+                                    <p className="mt-1 text-xs text-[#625e55]">
+                                        Round-trip AC car (max {maxPaxPerCar} pax/car).
+                                    </p>
+                                </div>
+                            </label>
+                        </div>
+
+                        {isPickup ? (
+                            <div className="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
+                                <div>
+                                    <FieldLabel required>
+                                        Hotel Name &amp; Area
+                                    </FieldLabel>
+                                    <div className="relative">
+                                        <FaMapMarkerAlt className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#99948a]" />
+                                        <input
+                                            type="text"
+                                            name="pickupPoint"
+                                            value={form.pickupPoint}
+                                            onChange={handleChange}
+                                            placeholder="e.g. Alaya Resort, Central Ubud"
+                                            required
+                                            className={`${inputClass} pl-11`}
+                                        />
+                                    </div>
+                                    {renderFieldError("pickupPoint")}
+                                </div>
+
+                                <div>
+                                    <FieldLabel>
+                                        Preferred Pickup Time (Optional)
+                                    </FieldLabel>
+                                    <div className="relative">
+                                        <FaClock className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#99948a]" />
+                                        <input
+                                            type="time"
+                                            name="pickupTime"
+                                            value={form.pickupTime}
+                                            onChange={handleChange}
+                                            className={`${inputClass} pl-11`}
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 items-center">
+                                <div className="rounded-xl border border-[#dce6dc] bg-[#f6faf5] p-4 text-xs leading-relaxed text-[#514940]">
+                                    <strong className="text-[#285c3c]">
+                                        Self-Arrival at Basecamp:
+                                    </strong>{" "}
+                                    Exact Google Maps basecamp location will be
+                                    sent to your email &amp; WhatsApp after
+                                    booking.
+                                </div>
+
+                                <div>
+                                    <FieldLabel>
+                                        Preferred Ride Session Time (Optional)
+                                    </FieldLabel>
+                                    <div className="relative">
+                                        <FaClock className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#99948a]" />
+                                        <input
+                                            type="time"
+                                            name="pickupTime"
+                                            value={form.pickupTime}
+                                            onChange={handleChange}
+                                            className={`${inputClass} pl-11`}
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* STEP 03: ADDITIONAL REQUESTS */}
+                        <div className="my-8 border-t border-dashed border-[#e8e5de]" />
+
+                        <SectionHeading
+                            number="03"
                             title="Additional Requests"
-                            description="Preferred session time, dietary requests for lunch, or transfer inquiries."
+                            description="Dietary requests for lunch or any notes for our guides."
                         />
 
                         <div>
@@ -404,7 +528,7 @@ export default function BookingSummaryForm({ booking }) {
                                 value={form.note}
                                 onChange={handleChange}
                                 rows={4}
-                                placeholder="e.g. Prefer 10:00 AM morning session, vegetarian lunch, or need private transfer quote from Seminyak..."
+                                placeholder="e.g. Prefer 10:00 AM morning session, vegetarian lunch, or child riding tandem..."
                                 className={`${inputClass} resize-y`}
                             />
                         </div>
@@ -508,31 +632,89 @@ export default function BookingSummaryForm({ booking }) {
                                             </p>
                                         </div>
                                     </div>
+
+                                    <div className="flex items-center gap-3">
+                                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f3f5f1] text-[#34734c]">
+                                            {isPickup ? (
+                                                <FaCarSide />
+                                            ) : (
+                                                <FaMapMarkerAlt />
+                                            )}
+                                        </span>
+                                        <div className="min-w-0 flex-1">
+                                            <p className="text-xs text-[#918b82]">
+                                                Arrival Option
+                                            </p>
+                                            <p className="mt-0.5 text-sm font-semibold text-[#201f19]">
+                                                {isPickup
+                                                    ? `With Hotel Pickup (${transferCars} ${
+                                                          transferCars === 1
+                                                              ? "Car"
+                                                              : "Cars"
+                                                      })`
+                                                    : "Self-Arrival at Basecamp"}
+                                            </p>
+                                        </div>
+                                    </div>
                                 </div>
 
                                 <div className="my-5 border-t border-dashed border-[#e8e5de]" />
 
-                                <div className="flex items-center justify-between gap-3 text-sm">
-                                    <span className="text-[#918b82]">
-                                        Payment Method
-                                    </span>
-                                    <span className="text-right font-semibold text-[#201f19]">
-                                        {isOnlinePayment
-                                            ? "Online Payment (Xendit)"
-                                            : "Pay on the Spot"}
-                                    </span>
-                                </div>
+                                <div className="space-y-2.5 text-sm">
+                                    <div className="flex items-center justify-between gap-3">
+                                        <span className="text-[#918b82]">
+                                            ATV Package Subtotal
+                                        </span>
+                                        <span className="font-semibold text-[#201f19]">
+                                            {formatPrice(
+                                                booking.atvPrice,
+                                                booking.currency
+                                            )}
+                                        </span>
+                                    </div>
 
-                                <div className="mt-4 flex items-center justify-between gap-3 text-sm">
-                                    <span className="text-[#918b82]">
-                                        Average per Person
-                                    </span>
-                                    <span className="font-semibold text-[#201f19]">
-                                        {formatPrice(
-                                            booking.pricePerPax,
-                                            booking.currency
-                                        )}
-                                    </span>
+                                    <div className="flex items-center justify-between gap-3">
+                                        <span className="text-[#918b82]">
+                                            {isPickup
+                                                ? `Hotel Pickup (${transferCars} ${
+                                                      transferCars === 1
+                                                          ? "Car"
+                                                          : "Cars"
+                                                  })`
+                                                : "Self-Arrival"}
+                                        </span>
+                                        <span className="font-semibold text-[#201f19]">
+                                            {isPickup
+                                                ? formatPrice(
+                                                      transferPrice,
+                                                      booking.currency
+                                                  )
+                                                : "Free"}
+                                        </span>
+                                    </div>
+
+                                    <div className="flex items-center justify-between gap-3">
+                                        <span className="text-[#918b82]">
+                                            Payment Method
+                                        </span>
+                                        <span className="text-right font-semibold text-[#201f19]">
+                                            {isOnlinePayment
+                                                ? "Online Payment (Xendit)"
+                                                : "Pay on the Spot"}
+                                        </span>
+                                    </div>
+
+                                    <div className="flex items-center justify-between gap-3">
+                                        <span className="text-[#918b82]">
+                                            Average per Person
+                                        </span>
+                                        <span className="font-semibold text-[#201f19]">
+                                            {formatPrice(
+                                                livePricePerPax,
+                                                booking.currency
+                                            )}
+                                        </span>
+                                    </div>
                                 </div>
 
                                 <div className="my-5 border-t border-[#e9e6df]" />
@@ -549,7 +731,7 @@ export default function BookingSummaryForm({ booking }) {
 
                                     <p className="text-xl font-extrabold tracking-tight text-[#34734c]">
                                         {formatPrice(
-                                            booking.totalPrice,
+                                            liveTotalPrice,
                                             booking.currency
                                         )}
                                     </p>

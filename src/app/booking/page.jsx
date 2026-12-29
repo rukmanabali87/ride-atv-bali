@@ -1,7 +1,11 @@
 import { notFound, redirect } from "next/navigation";
 
 import { packages } from "../data/packages";
-import { productPricing } from "../data/pricing";
+import {
+    productPricing,
+    TRANSFER_CONFIG,
+    calculateTransferDetails,
+} from "../data/pricing";
 
 import BookingSummaryForm from "../components/BookingSummaryForm";
 
@@ -22,6 +26,7 @@ export default async function BookingPage({ searchParams }) {
     const optionId = params.option;
     const pax = Number(params.pax);
     const method = params.method;
+    const transferType = params.transfer === "pickup" ? "pickup" : "self";
 
     // 1. Validate payment method
     if (!["xendit", "pay_on_spot"].includes(method)) {
@@ -29,9 +34,7 @@ export default async function BookingPage({ searchParams }) {
     }
 
     // 2. Find product
-    const product = packages.find(
-        (item) => item.slug === productSlug
-    );
+    const product = packages.find((item) => item.slug === productSlug);
 
     if (!product) {
         notFound();
@@ -45,20 +48,13 @@ export default async function BookingPage({ searchParams }) {
     }
 
     // 4. Validate date
-    if (
-        !selectedDate ||
-        !/^\d{4}-\d{2}-\d{2}$/.test(selectedDate)
-    ) {
+    if (!selectedDate || !/^\d{4}-\d{2}-\d{2}$/.test(selectedDate)) {
         redirect(`/packages/${product.slug}`);
     }
 
-    const [year, month, day] = selectedDate
-        .split("-")
-        .map(Number);
-
+    const [year, month, day] = selectedDate.split("-").map(Number);
     const parsedDate = new Date(year, month - 1, day);
 
-    // Validate actual calendar date
     if (
         parsedDate.getFullYear() !== year ||
         parsedDate.getMonth() !== month - 1 ||
@@ -67,7 +63,6 @@ export default async function BookingPage({ searchParams }) {
         redirect(`/packages/${product.slug}`);
     }
 
-    // Validate date is not in the past
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
@@ -81,18 +76,14 @@ export default async function BookingPage({ searchParams }) {
     }
 
     // 6. Find selected option
-    const option = pricing.options.find(
-        (item) => item.id === optionId
-    );
+    const option = pricing.options.find((item) => item.id === optionId);
 
     if (!option) {
         redirect(`/packages/${product.slug}`);
     }
 
-    // 7. Get exact price based on selected pax
-    const priceData = option.prices.find(
-        (item) => item.pax === pax
-    );
+    // 7. Get exact ATV price based on selected pax
+    const priceData = option.prices.find((item) => item.pax === pax);
 
     if (
         !priceData ||
@@ -102,8 +93,10 @@ export default async function BookingPage({ searchParams }) {
         redirect(`/packages/${product.slug}`);
     }
 
-    // 8. Calculate prices
-    const totalPrice = priceData.price;
+    // 8. Calculate ATV + optional private car transfer
+    const atvPrice = priceData.price;
+    const transferDetails = calculateTransferDetails(pax, transferType);
+    const totalPrice = atvPrice + transferDetails.transferPrice;
     const pricePerPax = totalPrice / pax;
 
     // 9. Prepare booking data
@@ -113,6 +106,7 @@ export default async function BookingPage({ searchParams }) {
             title: product.title,
             image: product.image,
             transfer: product.transfer,
+            sessions: product.sessions || [],
         },
 
         date: selectedDate,
@@ -124,11 +118,15 @@ export default async function BookingPage({ searchParams }) {
 
         pax,
         currency: pricing.currency || "IDR",
+        atvPrice,
+        transferType,
+        transferCars: transferDetails.cars,
+        transferPrice: transferDetails.transferPrice,
+        transferConfig: TRANSFER_CONFIG,
         totalPrice,
         pricePerPax,
         method,
     };
 
-    // 10. Render booking summary
     return <BookingSummaryForm booking={booking} />;
 }

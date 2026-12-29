@@ -30,10 +30,10 @@ export const packages = [
             "Ride through Silakarang's famous carved Dragon Cave tunnel, natural river waterfalls, emerald rice terraces, and fun mud trenches just 15 minutes south of Ubud.",
 
         longDescription:
-            "Experience one of South Ubud's most popular quad bike routes with Green Bali Adventure in Silakarang. Designed for both first-time riders and thrill-seekers, this varied off-road circuit takes you across scenic Balinese rice paddies, shaded bamboo forests, splashy river crossings, a refreshing waterfall stop, and an iconic stone-carved Dragon Cave tunnel—finished off with mud trenches, hot showers, and a freshly prepared Indonesian lunch.",
+            "Experience one of South Ubud's most popular quad bike routes with Green Bali Adventure in Silakarang. Designed for both first-time riders and thrill-seekers, this varied off-road circuit takes you across scenic Balinese rice paddies, shaded bamboo forests, splashy river crossings, a refreshing waterfall stop, and an iconic stone-carved Dragon Cave tunnel—finished off with mud trenches, hot showers, and a freshly prepared Indonesian lunch. Flexible arrival is available: come directly to the basecamp on your own (Self-Arrival) or add Private Round-Trip Hotel Pickup & Drop-Off at IDR 350,000 per car (up to 6 guests).",
 
         transfer:
-            "Optional private hotel pickup & drop-off is available across Ubud, Sanur, Seminyak, Canggu, Kuta, and Nusa Dua at an additional transport fee.",
+            "Two flexible arrival options: choose Self-Arrival directly at the basecamp (Free / IDR 0) or select Private Round-Trip Hotel Pickup & Drop-Off (+IDR 350.000 per private car, up to 6 guests) covering Ubud, Sanur, Seminyak, Canggu, Kuta, Legian, Jimbaran, and Nusa Dua.",
 
         rating: null,
         reviews: null,
@@ -96,10 +96,10 @@ export const packages = [
             "Conquer ICON ATV's dynamic Silakarang trail featuring an illuminated limestone cave tunnel, river splashes, jungle waterfall, subak rice fields, and technical mud drift circuits.",
 
         longDescription:
-            "ICON ATV Bali delivers an action-packed 90-minute quad bike adventure in the heart of Silakarang, Gianyar. After a quick orientation and test lap on automatic 250cc–350cc ATVs, follow your local instructor through traditional village paths, green subak rice terraces, shallow river streams, jungle waterfall mist, an atmospheric illuminated cave tunnel, and exciting clay mud circuits built for off-road fun.",
+            "ICON ATV Bali delivers an action-packed 90-minute quad bike adventure in the heart of Silakarang, Gianyar. After a quick orientation and test lap on automatic 250cc–350cc ATVs, follow your local instructor through traditional village paths, green subak rice terraces, shallow river streams, jungle waterfall mist, an atmospheric illuminated cave tunnel, and exciting clay mud circuits built for off-road fun. Flexible arrival is available: come directly to the basecamp on your own (Self-Arrival) or add Private Round-Trip Hotel Pickup & Drop-Off at IDR 350,000 per car (up to 6 guests).",
 
         transfer:
-            "Optional private round-trip hotel transfer can be arranged from Ubud, Kuta, Seminyak, Canggu, Sanur, and surrounding Bali areas upon request.",
+            "Two flexible arrival options: choose Self-Arrival directly at the basecamp (Free / IDR 0) or select Private Round-Trip Hotel Pickup & Drop-Off (+IDR 350.000 per private car, up to 6 guests) covering Ubud, Sanur, Seminyak, Canggu, Kuta, Legian, Jimbaran, and Nusa Dua.",
 
         rating: null,
         reviews: null,
@@ -159,10 +159,10 @@ export const packages = [
             "Ride directly into the iconic giant Gorilla Face Cave and sculpted Balinese Legong Tunnel, splash through waterfalls and mud trails, then unwind at the basecamp infinity pool.",
 
         longDescription:
-            "KeepAll Bali Adventure combines dramatic Balinese stone artistry with thrilling jungle off-roading. Over a 90-minute private track ride in Singapadu near Ubud, you will drive through the towering carved Gorilla Face Cave, pass beneath intricate Legong stone carvings inside the jungle tunnel, splash across shallow rivers and misty waterfalls, and tackle muddy puddles—followed by lunch and relaxing access to the basecamp infinity pool.",
+            "KeepAll Bali Adventure combines dramatic Balinese stone artistry with thrilling jungle off-roading. Over a 90-minute private track ride in Singapadu near Ubud, you will drive through the towering carved Gorilla Face Cave, pass beneath intricate Legong stone carvings inside the jungle tunnel, splash across shallow rivers and misty waterfalls, and tackle muddy puddles—followed by lunch and relaxing access to the basecamp infinity pool. Flexible arrival is available: come directly to the basecamp on your own (Self-Arrival) or add Private Round-Trip Hotel Pickup & Drop-Off at IDR 350,000 per car (up to 6 guests).",
 
         transfer:
-            "Optional private air-conditioned hotel pickup & drop-off is available at an extra charge depending on your hotel zone in Bali.",
+            "Two flexible arrival options: choose Self-Arrival directly at the basecamp (Free / IDR 0) or select Private Round-Trip Hotel Pickup & Drop-Off (+IDR 350.000 per private car, up to 6 guests) covering Ubud, Sanur, Seminyak, Canggu, Kuta, Legian, Jimbaran, and Nusa Dua.",
 
         rating: null,
         reviews: null,
@@ -225,10 +225,10 @@ export const packages = [
             "Escape to cooler North Ubud highlands in Payangan on a 5–7 km natural jungle trail featuring a giant Gorilla Statue tunnel, river crossings, rice fields, and muddy forest slopes.",
 
         longDescription:
-            "Located in the lush cool highlands of Melinggih Kelod, Payangan (20–30 minutes north of central Ubud), Dadi Bali Adventure offers an authentic 5–7 km off-road trail away from busy city traffic. Ride automatic 250cc quad bikes past panoramic emerald rice terraces, dense bamboo groves, river streams, hidden jungle waterfalls, muddy forest slopes, and the signature Gorilla Statue & jungle tunnel photo landmark.",
+            "Located in the lush cool highlands of Melinggih Kelod, Payangan (20–30 minutes north of central Ubud), Dadi Bali Adventure offers an authentic 5–7 km off-road trail away from busy city traffic. Ride automatic 250cc quad bikes past panoramic emerald rice terraces, dense bamboo groves, river streams, hidden jungle waterfalls, muddy forest slopes, and the signature Gorilla Statue & jungle tunnel photo landmark. Flexible arrival is available: come directly to the basecamp on your own (Self-Arrival) or add Private Round-Trip Hotel Pickup & Drop-Off at IDR 350,000 per car (up to 6 guests).",
 
         transfer:
-            "Optional private hotel pickup & drop-off is available across Ubud and South Bali resorts; contact our team or note your hotel during checkout for transport rates.",
+            "Two flexible arrival options: choose Self-Arrival directly at the basecamp (Free / IDR 0) or select Private Round-Trip Hotel Pickup & Drop-Off (+IDR 350.000 per private car, up to 6 guests) covering Ubud, Sanur, Seminyak, Canggu, Kuta, Legian, Jimbaran, and Nusa Dua.",
 
         rating: null,
         reviews: null,
@@ -290,10 +290,10 @@ export const packages = [
             "Tackle one of Bali's longest non-repeating private quad bike tracks in Bongkasa Pertiwi—featuring the Elephant Tunnel, wooden jungle bridges, rainforest hills, waterfalls, and mud zones.",
 
         longDescription:
-            "Pertiwi Quad Adventure in Bongkasa Pertiwi Village (near Ubud) is renowned for its expansive, non-repeating private off-road trail. Instead of looping a short circuit, you travel continuously through authentic rural Bali villages, lush rice fields, steep 'Jurassic' rainforest climbs, wooden bridges, dark Elephant Tunnel caverns, river splashes, and high-energy mud zones—suitable for beginners and experienced riders alike.",
+            "Pertiwi Quad Adventure in Bongkasa Pertiwi Village (near Ubud) is renowned for its expansive, non-repeating private off-road trail. Instead of looping a short circuit, you travel continuously through authentic rural Bali villages, lush rice fields, steep 'Jurassic' rainforest climbs, wooden bridges, dark Elephant Tunnel caverns, river splashes, and high-energy mud zones—suitable for beginners and experienced riders alike. Flexible arrival is available: come directly to the basecamp on your own (Self-Arrival) or add Private Round-Trip Hotel Pickup & Drop-Off at IDR 350,000 per car (up to 6 guests).",
 
         transfer:
-            "Optional air-conditioned hotel pickup & drop-off is available from Ubud, Canggu, Seminyak, Kuta, Sanur, and Nusa Dua at an additional cost.",
+            "Two flexible arrival options: choose Self-Arrival directly at the basecamp (Free / IDR 0) or select Private Round-Trip Hotel Pickup & Drop-Off (+IDR 350.000 per private car, up to 6 guests) covering Ubud, Sanur, Seminyak, Canggu, Kuta, Legian, Jimbaran, and Nusa Dua.",
 
         rating: null,
         reviews: null,
@@ -355,10 +355,10 @@ export const packages = [
             "Explore a premier 7–8 km Ubud jungle trail through the iconic Gorilla Cave, giant bamboo forests, waterfalls, and mud pools—complete with lunch and Cretya Sunset Pool Bar access.",
 
         longDescription:
-            "Set amidst the tropical valleys of Bresela, Payangan (Ubud), Alasan Adventure is one of Bali's signature premium quad bike experiences. Navigate a thrilling 7–8 km trail featuring the famous giant Gorilla Face Cave, towering bamboo forests, river streams, waterfall splashes, and deep mud pools. After showering off, refuel with a set-menu lunch and enjoy complimentary entry to relax and swim at Cretya Sunset Pool Bar.",
+            "Set amidst the tropical valleys of Bresela, Payangan (Ubud), Alasan Adventure is one of Bali's signature premium quad bike experiences. Navigate a thrilling 7–8 km trail featuring the famous giant Gorilla Face Cave, towering bamboo forests, river streams, waterfall splashes, and deep mud pools. After showering off, refuel with a set-menu lunch and enjoy complimentary entry to relax and swim at Cretya Sunset Pool Bar. Flexible arrival is available: come directly to the basecamp on your own (Self-Arrival) or add Private Round-Trip Hotel Pickup & Drop-Off at IDR 350,000 per car (up to 6 guests).",
 
         transfer:
-            "Optional private round-trip hotel transfer is available from Ubud and all major South Bali tourist hubs at an extra fee.",
+            "Two flexible arrival options: choose Self-Arrival directly at the basecamp (Free / IDR 0) or select Private Round-Trip Hotel Pickup & Drop-Off (+IDR 350.000 per private car, up to 6 guests) covering Ubud, Sanur, Seminyak, Canggu, Kuta, Legian, Jimbaran, and Nusa Dua.",
 
         rating: null,
         reviews: null,

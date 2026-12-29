@@ -2,8 +2,18 @@
 
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { FaChevronDown, FaWhatsapp, FaInfoCircle } from "react-icons/fa";
+import {
+    FaChevronDown,
+    FaWhatsapp,
+    FaInfoCircle,
+    FaCarSide,
+    FaMapMarkerAlt,
+} from "react-icons/fa";
 import { trackBeginCheckout, trackWhatsAppClick } from "@/lib/analytics";
+import {
+    TRANSFER_CONFIG,
+    calculateTransferDetails,
+} from "../data/pricing";
 
 function formatPrice(amount, currency = "IDR") {
     return new Intl.NumberFormat("id-ID", {
@@ -24,6 +34,7 @@ export default function BookingWidget({ product, pricing }) {
         options[0]?.id || ""
     );
     const [selectedPax, setSelectedPax] = useState("");
+    const [transferMode, setTransferMode] = useState("self"); // "self" | "pickup"
 
     const selectedOption = options.find(
         (option) => option.id === selectedOptionId
@@ -35,7 +46,17 @@ export default function BookingWidget({ product, pricing }) {
         (item) => item.pax === Number(selectedPax)
     );
 
-    const totalPrice = selectedPrice?.price ?? null;
+    const atvSubtotal = selectedPrice?.price ?? null;
+
+    const transferDetails = calculateTransferDetails(
+        Number(selectedPax),
+        transferMode
+    );
+
+    const totalPrice =
+        atvSubtotal !== null
+            ? atvSubtotal + transferDetails.transferPrice
+            : null;
 
     const pricePerPax =
         totalPrice !== null && Number(selectedPax) > 0
@@ -44,18 +65,21 @@ export default function BookingWidget({ product, pricing }) {
 
     const today = new Date().toLocaleDateString("en-CA");
 
+    const isTandemOption = selectedOption?.id === "tandem";
+
     const paxOptions = useMemo(() => {
         return [...availablePrices]
             .filter(
                 (item) =>
                     Number.isInteger(item.pax) &&
                     item.pax > 0 &&
+                    (!isTandemOption || item.pax % 2 === 0) &&
                     typeof item.price === "number" &&
                     Number.isFinite(item.price) &&
                     item.price >= 0
             )
             .sort((a, b) => a.pax - b.pax);
-    }, [availablePrices]);
+    }, [availablePrices, isTandemOption]);
 
     const canContinue =
         Boolean(selectedDate) &&
@@ -81,7 +105,9 @@ export default function BookingWidget({ product, pricing }) {
         trackBeginCheckout({
             productSlug: product.slug,
             productTitle: product.title,
-            optionName: selectedOption.name,
+            optionName: `${selectedOption.name} (${
+                transferMode === "pickup" ? "With Hotel Pickup" : "Self-Arrival"
+            })`,
             pax: Number(selectedPax),
             totalPrice,
             currency,
@@ -93,6 +119,7 @@ export default function BookingWidget({ product, pricing }) {
             date: selectedDate,
             option: selectedOption.id,
             pax: String(selectedPax),
+            transfer: transferMode,
             method,
         });
 
@@ -115,8 +142,8 @@ export default function BookingWidget({ product, pricing }) {
                     Book Your Ride &amp; Check Price
                 </h2>
                 <p className="mt-1 text-sm text-[#777168]">
-                    Select your preferred tour date, ATV type, and number of
-                    travelers for instant pricing.
+                    Select your preferred tour date, ATV type, travelers, and
+                    arrival option for instant pricing.
                 </p>
             </div>
 
@@ -185,7 +212,7 @@ export default function BookingWidget({ product, pricing }) {
                             <FaInfoCircle className="mt-0.5 shrink-0 text-[#34734c]" />
                             <span>
                                 {isTandem
-                                    ? "1 Tandem ATV fits up to 2 people (1 driver + 1 passenger) at IDR 700.000 per bike (IDR 350.000/person for pairs)."
+                                    ? "1 Tandem ATV is for 2 riders (1 driver + 1 passenger) at IDR 700.000 per bike (IDR 350.000/person). Select in pairs: 2, 4, 6, 8..."
                                     : "1 Single ATV is ridden solo by 1 rider (group discounts automatically apply from 2+ riders)."}
                             </span>
                         </p>
@@ -236,8 +263,118 @@ export default function BookingWidget({ product, pricing }) {
                         </div>
                     </div>
 
+                    {/* Arrival / Pickup Checkboxes */}
+                    <div>
+                        <span className="mb-2.5 block text-sm font-semibold text-[#201f19]">
+                            Arrival &amp; Transfer Option
+                        </span>
+
+                        <div className="space-y-2.5">
+                            {/* Checkbox 1: Self-Arrival (Datang Sendiri) */}
+                            <label
+                                htmlFor="transfer-self"
+                                className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-all ${
+                                    transferMode === "self"
+                                        ? "border-[#34734c] bg-[#f4f8f3] ring-1 ring-[#34734c]/25"
+                                        : "border-[#e5e1da] bg-white hover:border-[#c9c3b8]"
+                                }`}
+                            >
+                                <input
+                                    id="transfer-self"
+                                    type="checkbox"
+                                    checked={transferMode === "self"}
+                                    onChange={() => setTransferMode("self")}
+                                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-[#bfbab0] accent-[#34734c]"
+                                />
+
+                                <div className="min-w-0 flex-1">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <span className="flex items-center gap-1.5 text-sm font-semibold text-[#201f19]">
+                                            <FaMapMarkerAlt className="text-xs text-[#34734c]" />
+                                            Self-Arrival (Come Directly)
+                                        </span>
+                                        <span className="text-xs font-bold text-[#34734c]">
+                                            Free
+                                        </span>
+                                    </div>
+                                    <p className="mt-0.5 text-xs text-[#625e55]">
+                                        Meet directly at our ATV basecamp (Google Maps pin provided).
+                                    </p>
+                                </div>
+                            </label>
+
+                            {/* Checkbox 2: With Hotel Pickup (Dengan Penjemputan) */}
+                            <label
+                                htmlFor="transfer-pickup"
+                                className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-all ${
+                                    transferMode === "pickup"
+                                        ? "border-[#34734c] bg-[#f4f8f3] ring-1 ring-[#34734c]/25"
+                                        : "border-[#e5e1da] bg-white hover:border-[#c9c3b8]"
+                                }`}
+                            >
+                                <input
+                                    id="transfer-pickup"
+                                    type="checkbox"
+                                    checked={transferMode === "pickup"}
+                                    onChange={() => setTransferMode("pickup")}
+                                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-[#bfbab0] accent-[#34734c]"
+                                />
+
+                                <div className="min-w-0 flex-1">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <span className="flex items-center gap-1.5 text-sm font-semibold text-[#201f19]">
+                                            <FaCarSide className="text-xs text-[#34734c]" />
+                                            With Hotel Pickup &amp; Drop-Off
+                                        </span>
+                                        <span className="shrink-0 text-xs font-bold text-[#34734c]">
+                                            +{formatPrice(TRANSFER_CONFIG.pricePerCar, currency)}/car
+                                        </span>
+                                    </div>
+                                    <p className="mt-0.5 text-xs text-[#625e55]">
+                                        Private round-trip AC car (1 car fits up to{" "}
+                                        {TRANSFER_CONFIG.maxPaxPerCar} guests).
+                                    </p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
                     {/* Price Summary */}
                     <div className="rounded-xl bg-[#f7f9f5] p-4">
+                        {transferMode === "pickup" && (
+                            <>
+                                <div className="flex items-center justify-between gap-3 text-xs text-[#625e55]">
+                                    <span>ATV Package Subtotal</span>
+                                    <strong className="text-[#201f19]">
+                                        {formatPrice(atvSubtotal ?? 0, currency)}
+                                    </strong>
+                                </div>
+
+                                <div className="mt-2 flex items-center justify-between gap-3 text-xs text-[#625e55]">
+                                    <span>
+                                        Hotel Pickup{" "}
+                                        {transferDetails.cars > 0
+                                            ? `(${transferDetails.cars} ${
+                                                  transferDetails.cars === 1
+                                                      ? "Car"
+                                                      : "Cars"
+                                              })`
+                                            : "(per car, 1–6 pax)"}
+                                    </span>
+                                    <strong className="text-[#201f19]">
+                                        {formatPrice(
+                                            transferDetails.cars > 0
+                                                ? transferDetails.transferPrice
+                                                : TRANSFER_CONFIG.pricePerCar,
+                                            currency
+                                        )}
+                                    </strong>
+                                </div>
+
+                                <div className="my-2.5 border-t border-dashed border-[#dce3d6]" />
+                            </>
+                        )}
+
                         <div className="flex items-center justify-between gap-3">
                             <span className="text-sm text-[#625e55]">
                                 Average per Person
@@ -305,7 +442,7 @@ export default function BookingWidget({ product, pricing }) {
                             className="inline-flex items-center gap-2 text-xs font-semibold text-[#34734c] hover:underline"
                         >
                             <FaWhatsapp className="text-sm" />
-                            Need 16+ group rates or hotel pickup quote? Chat on WhatsApp
+                            Need 16+ group rates or custom inquiry? Chat on WhatsApp
                         </a>
                     </div>
                 </div>

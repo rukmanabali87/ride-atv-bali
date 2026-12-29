@@ -31,9 +31,9 @@ const faqs = [
     },
     {
         id: 6,
-        question: "Is hotel pickup included, and what if it rains?",
+        question: "Can I choose between Self-Arrival and Hotel Pickup, and what if it rains?",
         answer:
-            "Our base prices are self-arrival rates so you get the best value if you already have a driver or scooter. Private round-trip hotel transfers from Ubud, Seminyak, Canggu, Kuta, Sanur, and Nusa Dua can easily be arranged upon booking. Tours run rain or shine—light tropical rain actually makes the muddy jungle trails even more fun!",
+            "Yes! In the booking box you can tick either Self-Arrival (come directly to the ATV basecamp at no extra charge) or With Hotel Pickup & Drop-Off (+IDR 350,000 per private AC car round-trip, fitting up to 6 passengers across Ubud, Seminyak, Canggu, Kuta, Sanur, Jimbaran, and Nusa Dua). Tours operate rain or shine—light tropical rain makes the muddy jungle trails even more exciting!",
     },
     {
         id: 7,

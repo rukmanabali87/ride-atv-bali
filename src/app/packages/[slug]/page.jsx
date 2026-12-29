@@ -182,18 +182,46 @@ export default async function PackageDetailPage({ params }) {
                             {item.longDescription}
                         </p>
 
-                        {/* Hotel Transfer Information */}
-                        {item.transfer && (
-                            <div className="mt-6 rounded-xl border border-[#eae6e0] bg-white p-4">
-                                <h2 className="font-semibold text-sm text-[#201f19]">
-                                    Hotel Pickup &amp; Drop-Off (Optional)
-                                </h2>
+                        {/* Arrival & Hotel Transfer Options */}
+                        <div className="mt-6 rounded-2xl border border-[#e3e8df] bg-white p-4 sm:p-5">
+                            <h2 className="font-bold text-sm text-[#201f19]">
+                                Arrival &amp; Hotel Pickup Options
+                            </h2>
 
-                                <p className="mt-1 text-sm text-[#625e55]">
+                            <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-xs">
+                                <div className="rounded-xl border border-[#eae6e0] bg-[#fbfaf8] p-3">
+                                    <p className="font-bold text-[#201f19]">
+                                        1. Self-Arrival (Datang Sendiri)
+                                    </p>
+                                    <p className="mt-1 text-[#625e55] leading-relaxed">
+                                        Meet directly at basecamp —{" "}
+                                        <strong className="text-[#34734c]">
+                                            Free (IDR 0)
+                                        </strong>
+                                        . Google Maps pin sent upon booking.
+                                    </p>
+                                </div>
+
+                                <div className="rounded-xl border border-[#dce6dc] bg-[#f4f8f3] p-3">
+                                    <p className="font-bold text-[#201f19]">
+                                        2. With Hotel Pickup &amp; Drop-Off
+                                    </p>
+                                    <p className="mt-1 text-[#625e55] leading-relaxed">
+                                        Private AC car round-trip —{" "}
+                                        <strong className="text-[#34734c]">
+                                            +IDR 350.000 / car
+                                        </strong>{" "}
+                                        (fits 1–6 guests).
+                                    </p>
+                                </div>
+                            </div>
+
+                            {item.transfer && (
+                                <p className="mt-3 text-xs leading-relaxed text-[#777168]">
                                     {item.transfer}
                                 </p>
-                            </div>
-                        )}
+                            )}
+                        </div>
 
                         {/* Booking Widget */}
                         <BookingWidget product={item} pricing={pricing} />
